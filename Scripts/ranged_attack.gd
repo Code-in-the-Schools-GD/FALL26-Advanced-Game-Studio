@@ -75,4 +75,4 @@ func get_arrow_dir() -> Vector2:
 	var target := get_target()
 	if target == null:
 		return Vector2.ZERO
-	return calculate_dir(position, target.position, pullback * 500 * strength_multiplier)
+	return calculate_dir(get_character().position, target.position, pullback * 500 * strength_multiplier)
