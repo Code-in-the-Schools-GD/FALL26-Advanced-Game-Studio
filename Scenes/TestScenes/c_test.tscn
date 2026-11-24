@@ -1,28 +1,28 @@
 [gd_scene format=3 uid="uid://bu7irtufkelko"]
 
-[ext_resource type="PackedScene" uid="uid://dftrpkfy22rxb" path="res://Scenes/player.tscn" id="1_ktxwi"]
-[ext_resource type="Script" uid="uid://emsodnsdvq5u" path="res://Scripts/camera.gd" id="2_fon61"]
-[ext_resource type="Texture2D" uid="uid://c36ed45isawfh" path="res://Sprites/vi.png" id="3_2g5sf"]
-[ext_resource type="Script" uid="uid://c8hiptl74kks5" path="res://Scripts/explosive.gd" id="4_agqjl"]
-[ext_resource type="Script" uid="uid://bpd4ds3uxq1sp" path="res://Scripts/arena.gd" id="5_uc0xs"]
-[ext_resource type="PackedScene" uid="uid://xtu40kendnu" path="res://Scenes/Enemies/bandit.tscn" id="6_sru0w"]
-[ext_resource type="Script" uid="uid://6welmi74eycg" path="res://Scripts/camera_lock.gd" id="7_2w8c0"]
-[ext_resource type="Texture2D" uid="uid://0iuyxr166kfu" path="res://Resources/Textures/spotlight.tres" id="8_1lahq"]
-[ext_resource type="Script" uid="uid://cua7gqag1jeon" path="res://Scripts/spotlight.gd" id="9_ivtdi"]
+[ext_resource type="PackedScene" uid="uid://dftrpkfy22rxb" path="res://Scenes/player.tscn" id="1_s16gs"]
+[ext_resource type="Script" uid="uid://emsodnsdvq5u" path="res://Scripts/camera.gd" id="2_xkqm7"]
+[ext_resource type="Texture2D" uid="uid://c36ed45isawfh" path="res://Sprites/vi.png" id="3_h3ywy"]
+[ext_resource type="Script" uid="uid://c8hiptl74kks5" path="res://Scripts/explosive.gd" id="4_65cyj"]
+[ext_resource type="Script" uid="uid://bpd4ds3uxq1sp" path="res://Scripts/arena.gd" id="5_4spad"]
+[ext_resource type="PackedScene" uid="uid://xtu40kendnu" path="res://Scenes/Enemies/bandit.tscn" id="6_ewy3w"]
+[ext_resource type="Script" uid="uid://6welmi74eycg" path="res://Scripts/camera_lock.gd" id="7_tn35m"]
+[ext_resource type="Texture2D" uid="uid://0iuyxr166kfu" path="res://Resources/Textures/spotlight.tres" id="8_i76vq"]
+[ext_resource type="Script" uid="uid://cua7gqag1jeon" path="res://Scripts/spotlight.gd" id="9_muxhf"]
 
 [sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_yv2td"]
 
-[sub_resource type="GDScript" id="GDScript_qpfo2"]
+[sub_resource type="GDScript" id="GDScript_5wyu1"]
 
-[sub_resource type="Resource" id="Resource_2cgwh"]
-script = SubResource("GDScript_qpfo2")
+[sub_resource type="Resource" id="Resource_tatcj"]
+script = SubResource("GDScript_5wyu1")
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_yb21e"]
 size = Vector2(541, 120)
 
 [node name="Test" type="Node2D" unique_id=1991151697]
 
-[node name="Player" parent="." unique_id=1348164110 instance=ExtResource("1_ktxwi")]
+[node name="Player" parent="." unique_id=1348164110 instance=ExtResource("1_s16gs")]
 scale = Vector2(-1, 1)
 collision_layer = 6
 dash_cooldown = 1.0
@@ -35,18 +35,18 @@ collision_layer = 9
 shape = SubResource("WorldBoundaryShape2D_yv2td")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=467548626 groups=["Camera"]]
-script = ExtResource("2_fon61")
+script = ExtResource("2_xkqm7")
 
 [node name="Vi" type="Sprite2D" parent="." unique_id=1824289436]
 position = Vector2(3, 165)
-texture = ExtResource("3_2g5sf")
+texture = ExtResource("3_h3ywy")
 
 [node name="Explosive" type="Area2D" parent="." unique_id=2096347905]
 position = Vector2(138, 134)
 collision_layer = 0
 collision_mask = 4
-script = ExtResource("4_agqjl")
-damage_source = SubResource("Resource_2cgwh")
+script = ExtResource("4_65cyj")
+damage_source = SubResource("Resource_tatcj")
 strength = 500.0
 trap = true
 trap_delay = 1.0
@@ -55,7 +55,7 @@ metadata/_custom_type_script = "uid://c8hiptl74kks5"
 [node name="Arena" type="Area2D" parent="." unique_id=1681556308]
 collision_layer = 0
 collision_mask = 2
-script = ExtResource("5_uc0xs")
+script = ExtResource("5_4spad")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Arena" unique_id=1536345915]
 position = Vector2(599, 50)
@@ -65,20 +65,20 @@ shape = SubResource("RectangleShape2D_yb21e")
 
 [node name="Wave1" type="Node2D" parent="Arena/Waves" unique_id=1596087379]
 
-[node name="Bandit" parent="Arena/Waves/Wave1" unique_id=50186996 instance=ExtResource("6_sru0w")]
+[node name="Bandit" parent="Arena/Waves/Wave1" unique_id=50186996 instance=ExtResource("6_ewy3w")]
 position = Vector2(638, 76)
 
 [node name="Wave2" type="Node2D" parent="Arena/Waves" unique_id=681623567]
 
-[node name="Bandit" parent="Arena/Waves/Wave2" unique_id=1564310815 instance=ExtResource("6_sru0w")]
+[node name="Bandit" parent="Arena/Waves/Wave2" unique_id=1564310815 instance=ExtResource("6_ewy3w")]
 position = Vector2(526, 65)
 
-[node name="Bandit2" parent="Arena/Waves/Wave2" unique_id=1250444745 instance=ExtResource("6_sru0w")]
+[node name="Bandit2" parent="Arena/Waves/Wave2" unique_id=1250444745 instance=ExtResource("6_ewy3w")]
 position = Vector2(732, 64)
 
 [node name="TestCamLock" type="Node2D" parent="." unique_id=807535281]
 position = Vector2(600, 50)
-script = ExtResource("7_2w8c0")
+script = ExtResource("7_tn35m")
 y_offset = -35.0
 
 [node name="ColorRect" type="ColorRect" parent="." unique_id=397041300]
@@ -93,9 +93,9 @@ color = Color(0.4509804, 0.4509804, 0.4509804, 1)
 position = Vector2(316, -202)
 rotation = 0.08726646
 scale = Vector2(3, 30)
-texture = ExtResource("8_1lahq")
+texture = ExtResource("8_i76vq")
 offset = Vector2(0, -30)
-script = ExtResource("9_ivtdi")
+script = ExtResource("9_muxhf")
 target = NodePath("..")
 metadata/_custom_type_script = "uid://cua7gqag1jeon"
 
