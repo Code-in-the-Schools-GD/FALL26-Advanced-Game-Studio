@@ -118,7 +118,7 @@ func attack(melee_attack_damage: int, damage_source: DamageSource = null, take_o
 ## kills the Player
 func die(damage_source: DamageSource = null) -> void:
 	print("you got fried by", damage_source)
-	get_tree().reload_current_scene()
+	get_tree().reload_current_scene.call_deferred()
 
 
 func fall_into_hazard(hazard: Hazard) -> void:

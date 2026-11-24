@@ -8,4 +8,5 @@
 script = ExtResource("2_2g3b3")
 proj_name = "Flop"
 texture = ExtResource("3_2g3b3")
+damage = 5
 metadata/_custom_type_script = "uid://b0rbywig73kjc"

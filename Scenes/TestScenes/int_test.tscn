@@ -24,7 +24,6 @@ size = Vector2(541, 120)
 
 [node name="Player" parent="." unique_id=1348164110 instance=ExtResource("1_g08ot")]
 scale = Vector2(-1, 1)
-collision_layer = 6
 dash_cooldown = 1.0
 
 [node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=1844326981]

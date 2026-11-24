@@ -66,7 +66,3 @@ func enemy_dead():
 	if amount_defeated >= waves[current_wave].size():
 		wave_cleared.emit()
 		amount_defeated = 0
-
-
-func _on_body_entered(body: Node2D) -> void:
-	start_arena(player_ref)
