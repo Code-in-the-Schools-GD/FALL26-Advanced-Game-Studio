@@ -27,7 +27,8 @@ func _physics_process(delta: float) -> void:
 		return
 	
 	position = target.position
-	point_pos = point_pos.lerp(target.position + offset * scale, delta )
+	point_pos = point_pos.lerp(target.position + offset * scale, delta)
+	cr.position = point_pos
 	#rotation = target.position.direction_to(position + offset * scale).angle() + PI/2
 	
-	rotation = atan((point_pos.x - target.position.x) / (point_pos.y - target.position.y))
+	rotation = -atan((point_pos.x - target.position.x) / (point_pos.y - target.position.y))
