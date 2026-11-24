@@ -22,8 +22,6 @@ var dashing: bool = false
 var arena: Arena = null
 ## if the Player can dash or not
 var can_dash: bool = true
-## if the Player is title card or not
-var i_frames: bool = false
 
 
 ## The Player's postion
@@ -81,10 +79,10 @@ func _physics_process(delta: float) -> void:
 		if can_dash and direction:
 			can_dash = false
 			dashing = true
-			i_frames =  true
+			invulnerable =  true
 			await get_tree().create_timer(0.175).timeout
 			dashing = false
-			i_frames = false
+			invulnerable = false
 			await get_tree().create_timer(dash_cooldown).timeout
 			can_dash = true
 
@@ -130,4 +128,4 @@ func fall_into_hazard(hazard: Hazard) -> void:
 
 
 func testing_things_function(): ## its a function for testing things test things like functions with it
-	die(null)
+	take_damage(1)

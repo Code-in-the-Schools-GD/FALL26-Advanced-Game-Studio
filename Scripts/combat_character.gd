@@ -3,6 +3,7 @@ class_name CombatCharacter extends CharacterBody2D
 
 @export var max_health: int = 10
 @export var health: int = 10
+## Makes the Player [b]Title Card
 @export var invulnerable: bool = false
 @export var attack_damage: int = 100 #pretty big number acording to luke
 @export var mass: float = 50.0
