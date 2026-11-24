@@ -10,6 +10,8 @@ class_name Player extends CombatCharacter
 @export var dash_cooldown: float = 5.0
 ## The dash's speed
 @export var dash_speed: float = 1500
+
+
 ## if the player can crouch or not
 var can_crouch: bool = true
 ## if the player is crouching
@@ -21,12 +23,16 @@ var arena: Arena = null
 ## if the Player can dash or not
 var can_dash: bool = true
 
+
+## The Player's postion
+@onready var player_pos: Vector2 = position
 ## Melee hitbox of the Player
 @onready var melee_attack_hitbox: Area2D = $MeleeAttack/Area2D
 ##
 @onready var player_hitbox: CollisionShape2D = $CollisionShape2D
 ##
 @onready var player_sprite: Sprite2D = $Sprite2D
+
 
 func _ready() -> void:
 	pass
@@ -53,14 +59,21 @@ func _physics_process(delta: float) -> void:
 	# Get the input direction and handle the movement/deceleration.
 	# As good practice, you should replace UI actions with custom gameplay actions.
 	var direction := Input.get_axis("Left", "Right")
-	if dashing and direction:
-		velocity.y = 0
-		velocity.x = direction * dash_speed
-	elif direction:
-		velocity.x = direction * speed
+	if direction:
+		if dashing:
+			velocity.y = 0
+		velocity.x = direction * dash_speed if dashing else speed * direction
 	else:
 		velocity.x = move_toward(velocity.x, 0, speed / 1.0 if is_on_floor() else 10.0)
- 
+
+
+	if direction:
+		scale.x = direction
+		if direction == 1:
+			transform.x = Vector2(1,0)
+		else:
+			transform.x = Vector2(-1,0)
+
 ## If the Player pushes the dash button they dash
 	if Input.is_action_just_pressed("Dash") and not dashing:
 		if can_dash and direction:
@@ -79,13 +92,14 @@ func _physics_process(delta: float) -> void:
 				crouching = true
 				player_sprite.scale = Vector2(0.32, 0.18)
 				player_hitbox.shape.size = Vector2(38,25)
+				player_hitbox.position.y += 12.5
+				player_sprite.position.y += 12.5
 			elif crouching:
 				crouching = false
 				player_hitbox.shape.size = Vector2(38,50)
 				player_sprite.scale = Vector2(0.32, 0.36)
-
-
-	#$CollisionShape2D.scale.x *= direction
+				player_hitbox.position.y -= 12.5
+				player_sprite.position.y -= 12.5
 
 	move_and_slide()
 
