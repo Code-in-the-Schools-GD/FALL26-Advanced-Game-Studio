@@ -37,3 +37,4 @@ func land(on: Node2D):
 	in_air = false
 	if on is CombatCharacter:
 		on.take_damage(resource.damage, damage_source)
+		queue_free()
