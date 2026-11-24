@@ -40,10 +40,9 @@ metadata/_custom_type_script = "uid://cua7gqag1jeon"
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=193417816]
 shape = SubResource("RectangleShape2D_qd5lg")
 
-[node name="MeleeAttack" type="Node2D" parent="." unique_id=879575178 node_paths=PackedStringArray("area", "attribution")]
+[node name="MeleeAttack" type="Node2D" parent="." unique_id=879575178 node_paths=PackedStringArray("area")]
 script = ExtResource("3_mvukf")
 area = NodePath("Area2D")
-attribution = NodePath("")
 damage_source = SubResource("Resource_68y44")
 metadata/_custom_type_script = "uid://db4cl6r8sgm4u"
 
