@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://d1h1m8dpddw4m"
-path="res://.godot/imported/middleground.png-6e51ae1914cb7ac7dfa82285bd794e09.ctex"
+uid="uid://dko4q4uiog5y7"
+path="res://.godot/imported/star_3.png-08e83b78dd237e55673a3669a298c016.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://middleground.png"
-dest_files=["res://.godot/imported/middleground.png-6e51ae1914cb7ac7dfa82285bd794e09.ctex"]
+source_file="res://Sprites/Stages/Act I/Stars/star_3.png"
+dest_files=["res://.godot/imported/star_3.png-08e83b78dd237e55673a3669a298c016.ctex"]
 
 [params]
 
