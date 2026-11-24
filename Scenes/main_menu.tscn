@@ -5,7 +5,7 @@
 [ext_resource type="Texture2D" uid="uid://2ldir35p0g2f" path="res://Sprites/ButtonConcept.png" id="3_ce3w2"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_1dvcg"]
-font_size = 64
+font_size = 90
 
 [node name="MainMenu" type="Control" unique_id=1787630151]
 layout_mode = 3
@@ -31,9 +31,10 @@ layout_mode = 1
 anchors_preset = 5
 anchor_left = 0.5
 anchor_right = 0.5
-offset_left = -275.0
-offset_right = 275.0
-offset_bottom = 88.0
+offset_left = -722.0
+offset_top = 84.0
+offset_right = 706.0
+offset_bottom = 584.0
 grow_horizontal = 2
 text = "Stage Fright"
 label_settings = SubResource("LabelSettings_1dvcg")
