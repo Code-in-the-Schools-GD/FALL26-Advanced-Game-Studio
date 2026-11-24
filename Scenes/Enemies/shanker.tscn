@@ -33,6 +33,7 @@ script = ExtResource("1_4sc4v")
 spotlight = NodePath("SpotLight")
 
 [node name="SpotLight" type="PointLight2D" parent="." unique_id=1823962364]
+top_level = true
 texture = ExtResource("1_8mjc0")
 script = ExtResource("2_4sc4v")
 metadata/_custom_type_script = "uid://cua7gqag1jeon"
