@@ -37,6 +37,7 @@ func take_damage(damage: int, source: DamageSource = null, take_offense: bool = 
 			inanimate_agro = source.owner
 
 
+@warning_ignore("unused_parameter")
 func die(damage_source: DamageSource = null) -> void:
 	super()
 	dead.emit()

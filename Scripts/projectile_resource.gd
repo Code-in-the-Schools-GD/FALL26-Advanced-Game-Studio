@@ -30,6 +30,7 @@ func make_projectile() -> Projectile:
 	var proj: Projectile
 	if scene_path.is_empty():
 		proj = Projectile.new()
+		proj.set_collision_layer_value(1, false)
 		
 		var sprite := Sprite2D.new()
 		sprite.texture = texture
