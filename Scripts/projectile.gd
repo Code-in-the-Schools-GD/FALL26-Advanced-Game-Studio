@@ -15,9 +15,6 @@ var in_air := true
 func _ready() -> void:
 	damage_source = ProjectileDamageSource.new()
 	damage_source.owner = proj_owner
-	set_collision_layer_value(1, false)
-	set_collision_mask_value(1, false)
-	get_child(-1).body_entered.connect(land)
 
 
 func _physics_process(delta: float) -> void:

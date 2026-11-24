@@ -46,6 +46,7 @@ func make_projectile() -> Projectile:
 		area.set_collision_mask_value(4, true)
 		if not semisolid:
 			area.set_collision_mask_value(1, true)
+		area.body_entered.connect(proj.land)
 		var area_box := CollisionShape2D.new()
 		area_box.shape = RectangleShape2D.new()
 		area_box.shape.size = area_collision_size
