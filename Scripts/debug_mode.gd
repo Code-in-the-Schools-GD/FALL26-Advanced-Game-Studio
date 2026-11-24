@@ -52,7 +52,7 @@ func initial_debug_save() -> void:
 				if debug_save.user_id.is_empty():
 					path = "res://Scenes/test.tscn"
 				else:
-					path = "res://Scenes/%s_test.tscn" % debug_save.user_id
+					path = "res://Scenes/TestScenes/%s_test.tscn" % debug_save.user_id
 				get_tree().change_scene_to_file.call_deferred(path)
 	
 	if not debug_save.window_size_override.is_zero_approx():
