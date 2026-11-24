@@ -1,17 +1,24 @@
 [gd_scene format=3 uid="uid://daw1c7ixq8oc8"]
 
-[ext_resource type="Texture2D" uid="uid://c1t4ctshdtmue" path="res://Sprites/cawdors_castle.png" id="1_ctcux"]
-
-[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_4ckav"]
+[ext_resource type="Texture2D" uid="uid://ccbxaqa833ver" path="res://foreground.png" id="1_u0vu3"]
+[ext_resource type="Texture2D" uid="uid://d1h1m8dpddw4m" path="res://middleground.png" id="2_wl3ap"]
+[ext_resource type="Texture2D" uid="uid://dwgf04x3a3ou8" path="res://background2.png" id="3_bem4f"]
 
 [node name="Prologue" type="Node2D" unique_id=514133810]
 
-[node name="Foreground" type="Sprite2D" parent="." unique_id=1468973679]
-position = Vector2(573.9999, 322.99994)
-scale = Vector2(0.5979167, 0.59814805)
-texture = ExtResource("1_ctcux")
+[node name="Foreground" type="Sprite2D" parent="." unique_id=1589504419]
+position = Vector2(578, 317)
+scale = Vector2(0.60729164, 0.63703704)
+texture = ExtResource("1_u0vu3")
 
-[node name="Foreground2" type="Sprite2D" parent="." unique_id=1929344312]
-position = Vector2(-961, 478)
-scale = Vector2(0.76354164, 0.7740741)
-texture = SubResource("CompressedTexture2D_4ckav")
+[node name="Middleground" type="Sprite2D" parent="." unique_id=2001915265]
+z_index = -1
+position = Vector2(583.00006, 332.81247)
+scale = Vector2(0.6013672, 0.60520834)
+texture = ExtResource("2_wl3ap")
+
+[node name="Background2" type="Sprite2D" parent="." unique_id=2045646808]
+z_index = -2
+position = Vector2(581.00006, 321.99997)
+scale = Vector2(0.6117187, 0.6203704)
+texture = ExtResource("3_bem4f")

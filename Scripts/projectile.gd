@@ -19,7 +19,7 @@ func _ready() -> void:
 
 func _physics_process(delta: float) -> void:
 	if in_air:
-		velocity += get_gravity() * delta
+		velocity += get_gravity() * delta * 0.6
 		
 		if resource.can_rotate:
 			if is_zero_approx(velocity.x):

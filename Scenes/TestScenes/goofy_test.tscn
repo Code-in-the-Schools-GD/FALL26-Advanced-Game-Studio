@@ -2,8 +2,10 @@
 
 [ext_resource type="PackedScene" uid="uid://dftrpkfy22rxb" path="res://Scenes/player.tscn" id="1_8knq4"]
 [ext_resource type="Script" uid="uid://emsodnsdvq5u" path="res://Scripts/camera.gd" id="2_6k81d"]
+[ext_resource type="Texture2D" uid="uid://c34bl10u7yeqk" path="res://Sprites/ui.png" id="3_cgx4o"]
 [ext_resource type="Texture2D" uid="uid://c36ed45isawfh" path="res://Sprites/vi.png" id="3_o5pye"]
 [ext_resource type="Script" uid="uid://c8hiptl74kks5" path="res://Scripts/explosive.gd" id="4_auww3"]
+[ext_resource type="Script" uid="uid://card2pfq0ec3l" path="res://Scripts/texture_progress_bar.gd" id="4_s6hto"]
 [ext_resource type="Script" uid="uid://bpd4ds3uxq1sp" path="res://Scripts/arena.gd" id="5_wi6ti"]
 [ext_resource type="PackedScene" uid="uid://xtu40kendnu" path="res://Scenes/Enemies/bandit.tscn" id="6_pchnp"]
 [ext_resource type="Script" uid="uid://6welmi74eycg" path="res://Scripts/camera_lock.gd" id="7_xewul"]
@@ -12,9 +14,20 @@
 
 [sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_yv2td"]
 
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_r76qk"]
+load_path = "res://.godot/imported/ui.png-fe523705db8d431a342eb0d6b184efc8.ctex"
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_s6hto"]
+atlas = SubResource("CompressedTexture2D_r76qk")
+region = Rect2(568.1651, 6.6450195, 334.87286, 286.517)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rtd4g"]
+atlas = ExtResource("3_cgx4o")
+region = Rect2(780.8251, 314.24252, 284.81238, 292.4075)
+
 [sub_resource type="GDScript" id="GDScript_5wyu1"]
 
-[sub_resource type="Resource" id="Resource_ucmyg"]
+[sub_resource type="Resource" id="Resource_rtd4g"]
 script = SubResource("GDScript_5wyu1")
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_yb21e"]
@@ -37,6 +50,16 @@ shape = SubResource("WorldBoundaryShape2D_yv2td")
 [node name="Camera2D" type="Camera2D" parent="." unique_id=467548626 groups=["Camera"]]
 script = ExtResource("2_6k81d")
 
+[node name="TextureProgressBar" type="TextureProgressBar" parent="Camera2D" unique_id=357338786]
+offset_left = -957.0
+offset_top = -538.0
+offset_right = -493.0
+offset_bottom = -391.0
+value = 100.0
+texture_under = SubResource("AtlasTexture_s6hto")
+texture_progress = SubResource("AtlasTexture_rtd4g")
+script = ExtResource("4_s6hto")
+
 [node name="Vi" type="Sprite2D" parent="." unique_id=1824289436]
 position = Vector2(3, 165)
 texture = ExtResource("3_o5pye")
@@ -46,7 +69,7 @@ position = Vector2(138, 134)
 collision_layer = 0
 collision_mask = 4
 script = ExtResource("4_auww3")
-damage_source = SubResource("Resource_ucmyg")
+damage_source = SubResource("Resource_rtd4g")
 strength = 500.0
 trap = true
 trap_delay = 1.0
