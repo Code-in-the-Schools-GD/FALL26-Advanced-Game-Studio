@@ -10,6 +10,9 @@ var pullback: float
 func execute() -> void:
 	active = true
 	while pullback < max_pullback:
+		if not is_inside_tree():
+			active = false
+			return
 		await get_tree().process_frame
 		pullback += 1 / 60.0
 	pullback = max_pullback
