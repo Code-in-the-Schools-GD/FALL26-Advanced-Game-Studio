@@ -18,10 +18,6 @@ func _process(_delta: float) -> void:
 			target_pos.y += Input.get_axis("Up", "Down") * 70
 			target_pos.y -= 50
 		position = lerp(position, target_pos, 0.05)
-	if Input.is_action_just_pressed("mouse_1"):
-		camera_lock(Vector2(5,0))
-	if Input.is_action_just_pressed("mouse_2"):
-		remove_camera_lock()
 
 ## Fixes the camera to a position
 func camera_lock(target: Vector2):
