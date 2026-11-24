@@ -33,6 +33,7 @@ func make_projectile() -> Projectile:
 		
 		var sprite := Sprite2D.new()
 		sprite.texture = texture
+		sprite.hide()
 		proj.add_child(sprite)
 		
 		var collision_box := CollisionShape2D.new()
