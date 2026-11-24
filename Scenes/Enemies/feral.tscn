@@ -30,6 +30,7 @@ animations = [{
 [node name="Feral" type="CharacterBody2D" unique_id=1975834421 node_paths=PackedStringArray("spotlight")]
 scale = Vector2(3, 3)
 script = ExtResource("1_bvhir")
+lunge_cooldown = 5
 agro_dist = 600.0
 max_agro_dist = 825.0
 spotlight = NodePath("SpotLight")
@@ -45,6 +46,8 @@ shape = SubResource("RectangleShape2D_qd5lg")
 
 [node name="MeleeAttack" type="Node2D" parent="." unique_id=879575178 node_paths=PackedStringArray("area")]
 script = ExtResource("4_aloa1")
+attack_time = 1.5
+attack_delay = 0.0
 area = NodePath("Area2D")
 damage_source = SubResource("Resource_68y44")
 metadata/_custom_type_script = "uid://db4cl6r8sgm4u"

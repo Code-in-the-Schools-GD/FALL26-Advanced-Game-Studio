@@ -8,7 +8,6 @@
 [ext_resource type="Script" uid="uid://6welmi74eycg" path="res://Scripts/camera_lock.gd" id="7_tn35m"]
 [ext_resource type="Texture2D" uid="uid://0iuyxr166kfu" path="res://Resources/Textures/spotlight.tres" id="8_i76vq"]
 [ext_resource type="Script" uid="uid://cua7gqag1jeon" path="res://Scripts/spotlight.gd" id="9_muxhf"]
-[ext_resource type="PackedScene" uid="uid://tq2v2la5kcvk" path="res://Scenes/Enemies/shanker.tscn" id="10_h3ywy"]
 [ext_resource type="PackedScene" uid="uid://bn2tcqiwbpgrj" path="res://Scenes/Enemies/feral.tscn" id="10_xkqm7"]
 
 [sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_yv2td"]
@@ -88,8 +87,5 @@ metadata/_custom_type_script = "uid://cua7gqag1jeon"
 
 [node name="Feral" parent="." unique_id=1975834421 instance=ExtResource("10_xkqm7")]
 position = Vector2(-934, -9)
-
-[node name="Shanker" parent="." unique_id=2125486129 instance=ExtResource("10_h3ywy")]
-position = Vector2(487, 8)
 
 [connection signal="body_entered" from="Arena" to="Arena" method="start_arena"]
