@@ -17,9 +17,13 @@ grow_vertical = 2
 script = ExtResource("1_28flt")
 
 [node name="TextureRect" type="TextureRect" parent="." unique_id=1061061482]
-layout_mode = 0
-offset_right = 1151.0
-offset_bottom = 645.0
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
 texture = ExtResource("2_1ehe0")
 
 [node name="Label" type="Label" parent="." unique_id=464165650]
@@ -27,10 +31,9 @@ layout_mode = 1
 anchors_preset = 5
 anchor_left = 0.5
 anchor_right = 0.5
-offset_left = -333.0
-offset_top = 45.0
-offset_right = 217.0
-offset_bottom = 133.0
+offset_left = -275.0
+offset_right = 275.0
+offset_bottom = 88.0
 grow_horizontal = 2
 text = "Stage Fright"
 label_settings = SubResource("LabelSettings_1dvcg")
@@ -44,10 +47,10 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -128.5
+offset_left = -89.0
 offset_top = -60.0
-offset_right = 21.5
-offset_bottom = -7.0
+offset_right = 89.0
+offset_bottom = 60.0
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_colors/icon_normal_color = Color(1, 1, 1, 0.63529414)

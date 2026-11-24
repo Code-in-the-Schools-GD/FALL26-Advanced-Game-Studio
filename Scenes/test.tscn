@@ -7,13 +7,15 @@
 [ext_resource type="Script" uid="uid://bpd4ds3uxq1sp" path="res://Scripts/arena.gd" id="5_5wyu1"]
 [ext_resource type="PackedScene" uid="uid://xtu40kendnu" path="res://Scenes/bandit.tscn" id="5_i3aeo"]
 [ext_resource type="Script" uid="uid://6welmi74eycg" path="res://Scripts/camera_lock.gd" id="7_5wyu1"]
+[ext_resource type="Texture2D" uid="uid://0iuyxr166kfu" path="res://Resources/Textures/spotlight.tres" id="8_2cgwh"]
+[ext_resource type="Script" uid="uid://cua7gqag1jeon" path="res://Scripts/spotlight.gd" id="9_iaow0"]
 
 [sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_yv2td"]
 
-[sub_resource type="GDScript" id="GDScript_5wyu1"]
+[sub_resource type="GDScript" id="GDScript_qpfo2"]
 
-[sub_resource type="Resource" id="Resource_0c07c"]
-script = SubResource("GDScript_5wyu1")
+[sub_resource type="Resource" id="Resource_yb21e"]
+script = SubResource("GDScript_qpfo2")
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_yb21e"]
 size = Vector2(541, 120)
@@ -44,7 +46,7 @@ position = Vector2(138, 134)
 collision_layer = 0
 collision_mask = 4
 script = ExtResource("4_ys1qc")
-damage_source = SubResource("Resource_0c07c")
+damage_source = SubResource("Resource_yb21e")
 strength = 500.0
 trap = true
 trap_delay = 1.0
@@ -86,5 +88,15 @@ offset_top = -2540.0
 offset_right = 13132.0
 offset_bottom = 909.0
 color = Color(0.4509804, 0.4509804, 0.4509804, 1)
+
+[node name="SpotLight" type="PointLight2D" parent="." unique_id=717750111 node_paths=PackedStringArray("target")]
+position = Vector2(316, -202)
+rotation = 0.08726646
+scale = Vector2(3, 30)
+texture = ExtResource("8_2cgwh")
+offset = Vector2(0, -30)
+script = ExtResource("9_iaow0")
+target = NodePath("..")
+metadata/_custom_type_script = "uid://cua7gqag1jeon"
 
 [connection signal="body_entered" from="Arena" to="Arena" method="start_arena"]

@@ -5,12 +5,15 @@ class_name SpotLight extends PointLight2D
 
 var cr := ColorRect.new()
 
+var point_pos: Vector2
+
 
 func _init() -> void:
 	texture = preload("res://Resources/Textures/spotlight.tres")
 	scale.y = 30
 	scale.x = 3
 	offset.y = -30
+	point_pos = position + offset * scale
 
 
 func _ready() -> void:
@@ -23,8 +26,8 @@ func _physics_process(delta: float) -> void:
 		queue_free()
 		return
 	
-	position = position.lerp(target.position, delta * 6)
-	rotation = target.position.direction_to(position + offset * scale).angle() + PI/2
-	print(rotation_degrees)
-	cr.global_position = position + offset * scale
-	print(cr.global_position)
+	position = target.position
+	point_pos = point_pos.lerp(target.position + offset * scale, delta )
+	#rotation = target.position.direction_to(position + offset * scale).angle() + PI/2
+	
+	rotation = atan((point_pos.x - target.position.x) / (point_pos.y - target.position.y))
