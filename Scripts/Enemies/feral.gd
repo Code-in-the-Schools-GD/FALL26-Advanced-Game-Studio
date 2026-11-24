@@ -7,7 +7,7 @@ var can_jump: bool = true
 
 func _ready() -> void:
 	super()
-	
+
 
 func _physics_process(delta: float) -> void:
 	super(delta)
