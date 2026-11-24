@@ -3,6 +3,7 @@ class_name MeleeAttack extends Attack
 
 @export var flippable: bool = true
 @export var attack_time: float = 1.0
+@export var attack_delay: float = 0.5
 @export var base_damage: int = 10
 @export var area: Area2D
 
@@ -11,12 +12,14 @@ class_name MeleeAttack extends Attack
 func execute() -> void:
 	if active: return
 	active = true
+	await get_tree().create_timer(attack_delay).timeout
 	for node: Node2D in get_targeted_nodes():
-		attack_node(node)
+		if not node.is_ancestor_of(self): attack_node(node)
 	area.body_entered.connect(attack_node)
-	await get_tree().create_timer(attack_time).timeout
-	area.body_entered.disconnect(attack_node)
-	await get_tree().create_timer(cooldown).timeout
+	if is_inside_tree():
+		await get_tree().create_timer(attack_time).timeout
+		area.body_entered.disconnect(attack_node)
+		await get_tree().create_timer(cooldown).timeout
 	active = false
 
 

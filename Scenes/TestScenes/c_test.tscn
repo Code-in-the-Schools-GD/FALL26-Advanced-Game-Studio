@@ -9,6 +9,7 @@
 [ext_resource type="Script" uid="uid://6welmi74eycg" path="res://Scripts/camera_lock.gd" id="7_tn35m"]
 [ext_resource type="Texture2D" uid="uid://0iuyxr166kfu" path="res://Resources/Textures/spotlight.tres" id="8_i76vq"]
 [ext_resource type="Script" uid="uid://cua7gqag1jeon" path="res://Scripts/spotlight.gd" id="9_muxhf"]
+[ext_resource type="PackedScene" uid="uid://tq2v2la5kcvk" path="res://Scenes/Enemies/shanker.tscn" id="10_xkqm7"]
 
 [sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_yv2td"]
 
@@ -56,6 +57,7 @@ metadata/_custom_type_script = "uid://c8hiptl74kks5"
 collision_layer = 0
 collision_mask = 2
 script = ExtResource("5_4spad")
+enabled = false
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Arena" unique_id=1536345915]
 position = Vector2(599, 50)
@@ -80,6 +82,7 @@ position = Vector2(732, 64)
 position = Vector2(600, 50)
 script = ExtResource("7_tn35m")
 y_offset = -35.0
+enabled = false
 
 [node name="ColorRect" type="ColorRect" parent="." unique_id=397041300]
 z_index = -200
@@ -98,5 +101,8 @@ offset = Vector2(0, -30)
 script = ExtResource("9_muxhf")
 target = NodePath("..")
 metadata/_custom_type_script = "uid://cua7gqag1jeon"
+
+[node name="Shanker" parent="." unique_id=1975834421 instance=ExtResource("10_xkqm7")]
+position = Vector2(1142, -78)
 
 [connection signal="body_entered" from="Arena" to="Arena" method="start_arena"]
