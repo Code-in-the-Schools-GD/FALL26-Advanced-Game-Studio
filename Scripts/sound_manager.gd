@@ -14,7 +14,7 @@ func play_sfx(audio_path: String, loop: bool = false, volume_percent: float = 10
 	AudioManagement.add_child(audio_player)
 	audio_player.stream = load(audio_path)
 	audio_player.bus = bus
-	audio_player.volume_db = volume_percent / 100
+	audio_player.volume_linear = volume_percent / 100
 	audio_player.play()
 	while audio_player.playing:
 		await get_tree().create_timer(0.1).timeout

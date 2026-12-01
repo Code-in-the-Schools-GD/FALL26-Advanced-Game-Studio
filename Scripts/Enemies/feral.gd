@@ -14,6 +14,12 @@ func _physics_process(delta: float) -> void:
 	
 	get_agro()
 	
+	if not can_move and is_on_floor():
+		velocity.x = lerp(velocity.x, 0.0, 1.0)
+	
+	if is_on_floor():
+		$MeleeAttack.can_attack = false
+	
 	if current_agro != null:
 		var dir: Vector2
 		dir.x = -1 if current_agro.position < global_position else 1
@@ -24,6 +30,11 @@ func _physics_process(delta: float) -> void:
 			jump_cooldown()
 			if not $MeleeAttack.active:
 				$MeleeAttack.execute()
+		
+		if not can_jump and is_on_floor():
+			can_move = false
+		elif is_on_floor():
+			can_move = true
 		
 		if global_position.distance_to(current_agro.position) < 130:
 			can_move = true
