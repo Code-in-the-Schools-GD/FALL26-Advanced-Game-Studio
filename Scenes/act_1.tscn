@@ -32,6 +32,7 @@ script = ExtResource("2_0e48y")
 
 [node name="TextureProgressBar" type="TextureProgressBar" parent="Camera2D" unique_id=1475119505]
 top_level = true
+z_index = 2
 offset_left = -957.0
 offset_top = -538.0
 offset_right = -493.0
