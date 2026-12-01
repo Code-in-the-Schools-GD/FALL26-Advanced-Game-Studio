@@ -12,6 +12,7 @@ signal dead
 var current_agro: CombatCharacter
 var inanimate_agro: Node2D
 var arena: Arena
+var can_move: bool = true
 
 
 func _ready() -> void:

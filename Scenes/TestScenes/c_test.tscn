@@ -3,20 +3,14 @@
 [ext_resource type="PackedScene" uid="uid://dftrpkfy22rxb" path="res://Scenes/player.tscn" id="1_s16gs"]
 [ext_resource type="Script" uid="uid://emsodnsdvq5u" path="res://Scripts/camera.gd" id="2_xkqm7"]
 [ext_resource type="Texture2D" uid="uid://c36ed45isawfh" path="res://Sprites/vi.png" id="3_h3ywy"]
-[ext_resource type="Script" uid="uid://c8hiptl74kks5" path="res://Scripts/explosive.gd" id="4_65cyj"]
 [ext_resource type="Script" uid="uid://bpd4ds3uxq1sp" path="res://Scripts/arena.gd" id="5_4spad"]
 [ext_resource type="PackedScene" uid="uid://xtu40kendnu" path="res://Scenes/Enemies/bandit.tscn" id="6_ewy3w"]
 [ext_resource type="Script" uid="uid://6welmi74eycg" path="res://Scripts/camera_lock.gd" id="7_tn35m"]
 [ext_resource type="Texture2D" uid="uid://0iuyxr166kfu" path="res://Resources/Textures/spotlight.tres" id="8_i76vq"]
 [ext_resource type="Script" uid="uid://cua7gqag1jeon" path="res://Scripts/spotlight.gd" id="9_muxhf"]
-[ext_resource type="PackedScene" uid="uid://tq2v2la5kcvk" path="res://Scenes/Enemies/shanker.tscn" id="10_xkqm7"]
+[ext_resource type="PackedScene" uid="uid://bn2tcqiwbpgrj" path="res://Scenes/Enemies/feral.tscn" id="10_xkqm7"]
 
 [sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_yv2td"]
-
-[sub_resource type="GDScript" id="GDScript_5wyu1"]
-
-[sub_resource type="Resource" id="Resource_tatcj"]
-script = SubResource("GDScript_5wyu1")
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_yb21e"]
 size = Vector2(541, 120)
@@ -41,17 +35,6 @@ script = ExtResource("2_xkqm7")
 [node name="Vi" type="Sprite2D" parent="." unique_id=1824289436]
 position = Vector2(3, 165)
 texture = ExtResource("3_h3ywy")
-
-[node name="Explosive" type="Area2D" parent="." unique_id=2096347905]
-position = Vector2(138, 134)
-collision_layer = 0
-collision_mask = 4
-script = ExtResource("4_65cyj")
-damage_source = SubResource("Resource_tatcj")
-strength = 500.0
-trap = true
-trap_delay = 1.0
-metadata/_custom_type_script = "uid://c8hiptl74kks5"
 
 [node name="Arena" type="Area2D" parent="." unique_id=1681556308]
 collision_layer = 0
@@ -102,7 +85,7 @@ script = ExtResource("9_muxhf")
 target = NodePath("..")
 metadata/_custom_type_script = "uid://cua7gqag1jeon"
 
-[node name="Shanker" parent="." unique_id=1975834421 instance=ExtResource("10_xkqm7")]
-position = Vector2(1142, -78)
+[node name="Feral" parent="." unique_id=1975834421 instance=ExtResource("10_xkqm7")]
+position = Vector2(-934, -9)
 
 [connection signal="body_entered" from="Arena" to="Arena" method="start_arena"]
