@@ -137,6 +137,7 @@ texture = ExtResource("2_6t5aa")
 position = Vector2(17, -1)
 script = ExtResource("3_vgqql")
 attack_time = 0.05
+base_damage = 15
 area = NodePath("Area2D")
 attribution = NodePath("..")
 metadata/_custom_type_script = "uid://db4cl6r8sgm4u"
