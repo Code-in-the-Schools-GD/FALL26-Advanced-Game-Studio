@@ -8,7 +8,7 @@
 [ext_resource type="Script" uid="uid://6welmi74eycg" path="res://Scripts/camera_lock.gd" id="7_tn35m"]
 [ext_resource type="Texture2D" uid="uid://0iuyxr166kfu" path="res://Resources/Textures/spotlight.tres" id="8_i76vq"]
 [ext_resource type="Script" uid="uid://cua7gqag1jeon" path="res://Scripts/spotlight.gd" id="9_muxhf"]
-[ext_resource type="PackedScene" uid="uid://bn2tcqiwbpgrj" path="res://Scenes/Enemies/feral.tscn" id="10_xkqm7"]
+[ext_resource type="PackedScene" uid="uid://bgiwymk7em3mi" path="res://Scenes/Enemies/mage.tscn" id="9_s16gs"]
 
 [sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_yv2td"]
 
@@ -85,7 +85,6 @@ script = ExtResource("9_muxhf")
 target = NodePath("..")
 metadata/_custom_type_script = "uid://cua7gqag1jeon"
 
-[node name="Feral" parent="." unique_id=1975834421 instance=ExtResource("10_xkqm7")]
-position = Vector2(-934, -9)
+[node name="Mage" parent="." unique_id=1975834421 instance=ExtResource("9_s16gs")]
 
 [connection signal="body_entered" from="Arena" to="Arena" method="start_arena"]
