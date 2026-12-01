@@ -1,5 +1,6 @@
 class_name MeleeAttack extends Attack
 
+var can_attack: bool = true
 
 @export var flippable: bool = true
 @export var attack_time: float = 1.0
@@ -24,8 +25,8 @@ func execute() -> void:
 
 
 func attack_node(node: Node2D) -> void:
-	if node is CombatCharacter and node != attribution:
-		SoundManager.play_sfx("res://Sounds/Sword Impact Sound.mp3")
+	if node is CombatCharacter and node != attribution and can_attack:
+		SoundManager.play_sfx("res://Sounds/Sword Impact Sound.mp3", false, 55)
 		node.take_damage(get_damage(node), damage_source)
 
 
