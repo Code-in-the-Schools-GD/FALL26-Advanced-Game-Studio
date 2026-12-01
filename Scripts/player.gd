@@ -33,9 +33,11 @@ var can_dash: bool = true
 ##
 @onready var player_sprite: Sprite2D = $Sprite2D
 
+@onready var ui: UI = $UI
+
 
 func _ready() -> void:
-	pass
+	ui.fade(false, 10)
 
 
 func _process(_delta: float) -> void:
@@ -135,6 +137,7 @@ func die(damage_source: DamageSource = null) -> void:
 	is_dead = true
 	await $AnimatedSprite2D.animation_finished
 	await get_tree().create_timer(1).timeout
+	await ui.fade()
 	get_tree().reload_current_scene.call_deferred()
 
 

@@ -1,0 +1,43 @@
+[gd_scene format=3 uid="uid://bgiwymk7em3mi"]
+
+[ext_resource type="Script" uid="uid://bt3bce0ydpytu" path="res://Scripts/Enemies/mage.gd" id="1_x1pj8"]
+[ext_resource type="Texture2D" uid="uid://0iuyxr166kfu" path="res://Resources/Textures/spotlight.tres" id="2_q0ue2"]
+[ext_resource type="Script" uid="uid://cua7gqag1jeon" path="res://Scripts/spotlight.gd" id="3_7h8o3"]
+[ext_resource type="Texture2D" uid="uid://1d7eexj3bkmg" path="res://Sprites/icon.svg" id="4_cg0id"]
+[ext_resource type="Script" uid="uid://e8bf18h3y0co" path="res://Scripts/ranged_attack.gd" id="5_1vcvb"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_qd5lg"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_yv2td"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("4_cg0id")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[node name="Mage" type="CharacterBody2D" unique_id=1975834421 node_paths=PackedStringArray("spotlight")]
+scale = Vector2(3, 3)
+script = ExtResource("1_x1pj8")
+spotlight = NodePath("SpotLight")
+
+[node name="SpotLight" type="PointLight2D" parent="." unique_id=1823962364]
+top_level = true
+texture = ExtResource("2_q0ue2")
+script = ExtResource("3_7h8o3")
+metadata/_custom_type_script = "uid://cua7gqag1jeon"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=193417816]
+shape = SubResource("RectangleShape2D_qd5lg")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=887965449]
+scale = Vector2(0.15625, 0.15625)
+sprite_frames = SubResource("SpriteFrames_yv2td")
+
+[node name="RangedAttack" type="Node2D" parent="." unique_id=61215478 node_paths=PackedStringArray("attribution")]
+script = ExtResource("5_1vcvb")
+attribution = NodePath("..")
+metadata/_custom_type_script = "uid://e8bf18h3y0co"

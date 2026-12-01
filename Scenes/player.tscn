@@ -4,6 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://o74w3dkc73se" path="res://index.icon.png" id="2_6t5aa"]
 [ext_resource type="Script" uid="uid://db4cl6r8sgm4u" path="res://Scripts/melee_attack.gd" id="3_vgqql"]
 [ext_resource type="Texture2D" uid="uid://dl7y6pojeicom" path="res://Sprites/Player.png" id="4_vgqql"]
+[ext_resource type="PackedScene" uid="uid://btkhn8tspxnln" path="res://Scenes/ui.tscn" id="5_fkybt"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_3bgkm"]
 size = Vector2(38, 50)
@@ -168,3 +169,5 @@ position = Vector2(0, -3.9999998)
 scale = Vector2(0.4, 0.4)
 sprite_frames = SubResource("SpriteFrames_1dvcg")
 animation = &"die"
+
+[node name="UI" parent="." unique_id=404640745 instance=ExtResource("5_fkybt")]
