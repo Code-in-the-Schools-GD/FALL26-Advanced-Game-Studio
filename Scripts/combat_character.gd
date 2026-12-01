@@ -1,6 +1,7 @@
 class_name CombatCharacter extends CharacterBody2D
 
 
+var is_dead: bool = false
 @export var max_health: int = 10
 @export var health: int = 10
 ## Makes the Player [b]Title Card
