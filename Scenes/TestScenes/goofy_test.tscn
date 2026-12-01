@@ -25,10 +25,10 @@ region = Rect2(568.1651, 6.6450195, 334.87286, 286.517)
 atlas = ExtResource("3_cgx4o")
 region = Rect2(780.8251, 314.24252, 284.81238, 292.4075)
 
-[sub_resource type="GDScript" id="GDScript_5wyu1"]
+[sub_resource type="GDScript" id="GDScript_s6hto"]
 
 [sub_resource type="Resource" id="Resource_rtd4g"]
-script = SubResource("GDScript_5wyu1")
+script = SubResource("GDScript_s6hto")
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_yb21e"]
 size = Vector2(541, 120)
