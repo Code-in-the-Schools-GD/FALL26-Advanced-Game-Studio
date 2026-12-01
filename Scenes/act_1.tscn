@@ -8,16 +8,16 @@
 [ext_resource type="PackedScene" uid="uid://dftrpkfy22rxb" path="res://Scenes/player.tscn" id="4_3wpqw"]
 [ext_resource type="PackedScene" uid="uid://xtu40kendnu" path="res://Scenes/Enemies/bandit.tscn" id="5_l8fhs"]
 
-[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_r76qk"]
-load_path = "res://.godot/imported/ui.png-fe523705db8d431a342eb0d6b184efc8.ctex"
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_3liya"]
-atlas = SubResource("CompressedTexture2D_r76qk")
-region = Rect2(568.1651, 6.6450195, 334.87286, 286.517)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_43tym"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_7e63h"]
 atlas = ExtResource("2_7e63h")
 region = Rect2(780.8251, 314.24252, 284.81238, 292.4075)
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_1pu55"]
+load_path = "res://.godot/imported/ui.png-fe523705db8d431a342eb0d6b184efc8.ctex"
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_s0fvi"]
+atlas = SubResource("CompressedTexture2D_1pu55")
+region = Rect2(568.1651, 6.6450195, 334.87286, 286.517)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_uq3xw"]
 
@@ -37,8 +37,9 @@ offset_top = -538.0
 offset_right = -493.0
 offset_bottom = -391.0
 value = 100.0
-texture_under = SubResource("AtlasTexture_3liya")
-texture_progress = SubResource("AtlasTexture_43tym")
+texture_under = SubResource("AtlasTexture_7e63h")
+texture_progress = SubResource("AtlasTexture_s0fvi")
+texture_progress_offset = Vector2(-18.86, 0)
 script = ExtResource("3_s0fvi")
 
 [node name="Sprite2D2" type="Sprite2D" parent="." unique_id=597191867]
