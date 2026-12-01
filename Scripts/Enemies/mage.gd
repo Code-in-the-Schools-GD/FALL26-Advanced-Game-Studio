@@ -25,7 +25,8 @@ func _physics_process(delta: float) -> void:
 		elif can_fire:
 			$RangedAttack.execute()
 			fire_cooldown()
-			
+
+
 func fire_cooldown():
 	can_fire = false
 	if is_inside_tree():
