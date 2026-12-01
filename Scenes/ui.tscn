@@ -1,6 +1,9 @@
 [gd_scene format=3 uid="uid://btkhn8tspxnln"]
 
+[ext_resource type="Script" uid="uid://donyn7a1isl8x" path="res://Scripts/ui.gd" id="1_jxero"]
+
 [node name="UI" type="CanvasLayer" unique_id=404640745]
+script = ExtResource("1_jxero")
 
 [node name="Control" type="Control" parent="." unique_id=246069202]
 layout_mode = 3
@@ -9,3 +12,14 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+
+[node name="ColorRect" type="ColorRect" parent="Control" unique_id=1675903837]
+self_modulate = Color(1, 1, 1, 0)
+z_index = 3000
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
