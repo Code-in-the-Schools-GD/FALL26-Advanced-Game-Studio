@@ -6,6 +6,8 @@ var can_fire = true
 
 func _ready() -> void:
 	super()
+	
+	fire_cooldown()
 
 func _physics_process(delta: float) -> void:
 	super(delta)
