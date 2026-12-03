@@ -1,5 +1,6 @@
 class_name MeleeAttack extends Attack
 
+
 var can_attack: bool = true
 
 @export var flippable: bool = true

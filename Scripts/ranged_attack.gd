@@ -1,6 +1,8 @@
 class_name RangedAttack extends Attack
 
 
+@export var projectile: ProjectileResource = preload("res://Resources/Projectiles/flop.tres")
+
 @export var strength_multiplier = 1.0
 @export var max_pullback: float = 4.0
 
@@ -30,7 +32,7 @@ func try_shooting(in_direction: Vector2) -> void:
 
 
 func get_currently_selected() -> ProjectileResource:
-	return preload("res://Resources/Projectiles/flop.tres")
+	return projectile
 
 
 func get_strength() -> float:

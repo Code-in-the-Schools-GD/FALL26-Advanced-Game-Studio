@@ -9,6 +9,7 @@
 [ext_resource type="Texture2D" uid="uid://0iuyxr166kfu" path="res://Resources/Textures/spotlight.tres" id="8_i76vq"]
 [ext_resource type="Script" uid="uid://cua7gqag1jeon" path="res://Scripts/spotlight.gd" id="9_muxhf"]
 [ext_resource type="PackedScene" uid="uid://bgiwymk7em3mi" path="res://Scenes/Enemies/mage.tscn" id="9_s16gs"]
+[ext_resource type="PackedScene" uid="uid://tq2v2la5kcvk" path="res://Scenes/Enemies/shanker.tscn" id="10_xkqm7"]
 
 [sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_yv2td"]
 
@@ -16,11 +17,6 @@
 size = Vector2(541, 120)
 
 [node name="Test" type="Node2D" unique_id=1991151697]
-
-[node name="Player" parent="." unique_id=1348164110 instance=ExtResource("1_s16gs")]
-scale = Vector2(-1, 1)
-collision_layer = 6
-dash_cooldown = 1.0
 
 [node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=1844326981]
 position = Vector2(0, 111)
@@ -86,5 +82,13 @@ target = NodePath("..")
 metadata/_custom_type_script = "uid://cua7gqag1jeon"
 
 [node name="Mage" parent="." unique_id=1975834421 instance=ExtResource("9_s16gs")]
+visible = false
+position = Vector2(-225, 41)
+
+[node name="Player" parent="." unique_id=1348164110 instance=ExtResource("1_s16gs")]
+max_health = 25
+health = 25
+
+[node name="Shanker" parent="." unique_id=23631475 instance=ExtResource("10_xkqm7")]
 
 [connection signal="body_entered" from="Arena" to="Arena" method="start_arena"]
