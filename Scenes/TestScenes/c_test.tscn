@@ -34,7 +34,6 @@ texture = ExtResource("3_h3ywy")
 collision_layer = 0
 collision_mask = 2
 script = ExtResource("5_4spad")
-enabled = false
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Arena" unique_id=1536345915]
 position = Vector2(599, 50)
@@ -74,9 +73,6 @@ position = Vector2(-225, 41)
 
 [node name="Player" parent="." unique_id=1348164110 instance=ExtResource("1_s16gs")]
 position = Vector2(3, 80)
-dash_speed = 1500.0
-attack_cooldown = 0.0
-on_hit_iframe_time = 0.0
 
 [node name="Shanker" parent="." unique_id=23631475 instance=ExtResource("10_xkqm7")]
 visible = false
