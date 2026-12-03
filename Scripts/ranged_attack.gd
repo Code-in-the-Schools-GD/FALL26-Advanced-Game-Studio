@@ -53,7 +53,9 @@ func get_target() -> Node2D:
 
 
 func calculate_dir(starting_pos: Vector2, target: Vector2, strength: float) -> Vector2:
-	var g: float = 0.6 * -get_character().get_gravity().y
+	var g: float = 0.0
+	if get_currently_selected().experiences_gravity:
+		g = 0.6 * -get_character().get_gravity().y
 	
 	var displacement: Vector2 = target - starting_pos
 	displacement.y *= -1

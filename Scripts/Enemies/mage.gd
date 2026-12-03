@@ -25,8 +25,9 @@ func _physics_process(delta: float) -> void:
 			$RangedAttack.active = false
 			velocity.x = -dir.x * 130
 		elif can_fire:
-			$RangedAttack.execute()
 			fire_cooldown()
+			$RangedAttack.execute()
+			
 
 
 func fire_cooldown():
