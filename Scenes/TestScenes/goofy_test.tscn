@@ -15,7 +15,7 @@
 
 [sub_resource type="GDScript" id="GDScript_s6hto"]
 
-[sub_resource type="Resource" id="Resource_rtd4g"]
+[sub_resource type="Resource" id="Resource_cgx4o"]
 script = SubResource("GDScript_s6hto")
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_yb21e"]
@@ -49,7 +49,7 @@ position = Vector2(138, 134)
 collision_layer = 0
 collision_mask = 4
 script = ExtResource("4_auww3")
-damage_source = SubResource("Resource_rtd4g")
+damage_source = SubResource("Resource_cgx4o")
 strength = 500.0
 trap = true
 trap_delay = 1.0
