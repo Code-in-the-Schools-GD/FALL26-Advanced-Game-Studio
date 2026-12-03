@@ -10,6 +10,8 @@ class_name Player extends CombatCharacter
 @export var dash_cooldown: float = 5.0
 ## The dash's speed
 @export var dash_speed: float = 1500
+## The attacks cooldown
+@export var attack_cooldown:float = 0
 
 
 ## if the player can crouch or not
@@ -22,6 +24,8 @@ var dashing: bool = false
 var arena: Arena = null
 ## if the Player can dash or not
 var can_dash: bool = true
+## if the Player can attack or not
+var can_attack: bool = true
 
 
 ## The Player's postion
@@ -44,9 +48,8 @@ func _process(_delta: float) -> void:
 	if Input.is_action_just_pressed("test_function_button"):
 		# The function to test things
 		testing_things_function()
-	if Input.is_action_just_pressed("mouse_1") and not is_dead:
-		attack(1)
-
+	if Input.is_action_just_pressed("attack") and not is_dead:
+		attack(attack_damage)
 
 func _physics_process(delta: float) -> void:
 	if not is_on_floor():
@@ -124,7 +127,8 @@ func decide_animation(dir: float) -> void:
 ## Does the melee attack
 func attack(melee_attack_damage: int, damage_source: DamageSource = null, take_offense := false) -> void:
 	$MeleeAttack.execute()
-	$AnimatedSprite2D.play("fight")
+	if not $MeleeAttack.active:
+		$AnimatedSprite2D.play("fight")
 
 
 @warning_ignore("unused_parameter")
