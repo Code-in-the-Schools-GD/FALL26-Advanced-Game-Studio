@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://dftrpkfy22rxb"]
 
 [ext_resource type="Script" uid="uid://cr8i703aeg5l3" path="res://Scripts/player.gd" id="1_cvnsp"]
-[ext_resource type="Texture2D" uid="uid://o74w3dkc73se" path="res://Sprites/index.icon.png" id="2_6t5aa"]
+[ext_resource type="Texture2D" uid="uid://o74w3dkc73se" path="res://index.icon.png" id="2_6t5aa"]
 [ext_resource type="Script" uid="uid://db4cl6r8sgm4u" path="res://Scripts/melee_attack.gd" id="3_vgqql"]
 [ext_resource type="Texture2D" uid="uid://dl7y6pojeicom" path="res://Sprites/Player.png" id="4_vgqql"]
 [ext_resource type="PackedScene" uid="uid://btkhn8tspxnln" path="res://Scenes/ui.tscn" id="5_fkybt"]
@@ -10,7 +10,7 @@
 size = Vector2(38, 50)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_fkybt"]
-size = Vector2(70, 45)
+size = Vector2(99, 45)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_fkybt"]
 atlas = ExtResource("4_vgqql")
@@ -145,9 +145,9 @@ position = Vector2(17, -1)
 script = ExtResource("3_vgqql")
 attack_time = 0.05
 attack_delay = 0.01
-base_damage = 20
 area = NodePath("Area2D")
 attribution = NodePath("..")
+cooldown = 1.0
 metadata/_custom_type_script = "uid://db4cl6r8sgm4u"
 
 [node name="Area2D" type="Area2D" parent="MeleeAttack" unique_id=209579212]
@@ -155,7 +155,7 @@ collision_layer = 0
 collision_mask = 4
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="MeleeAttack/Area2D" unique_id=2130856144]
-position = Vector2(36, 0.5)
+position = Vector2(21.5, 0.5)
 shape = SubResource("RectangleShape2D_fkybt")
 debug_color = Color(0.9993934, 0, 0.12844995, 0.41960785)
 
