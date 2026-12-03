@@ -1,11 +1,20 @@
 [gd_scene format=3 uid="uid://bv7d1mir4lfda"]
 
-[ext_resource type="Script" uid="uid://dns1fkwwfjn4l" path="res://star.gd" id="1_46ao5"]
+[ext_resource type="Script" uid="uid://dns1fkwwfjn4l" path="res://Scripts/star.gd" id="1_46ao5"]
 
 [node name="Node2D" type="Node2D" unique_id=515768682]
 
 [node name="Star" type="Sprite2D" parent="." unique_id=706150373]
 modulate = Color(1, 1, 1, 0)
-z_index = 1
+z_index = 2
 texture_filter = 1
 script = ExtResource("1_46ao5")
+
+[node name="TextureRect" type="TextureRect" parent="Star" unique_id=1907425029]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = 63.0
+offset_bottom = 63.0
+grow_horizontal = 2
+grow_vertical = 2
