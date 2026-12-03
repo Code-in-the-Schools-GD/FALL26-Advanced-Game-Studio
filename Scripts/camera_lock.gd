@@ -10,6 +10,8 @@ var dist: float = 250.0
 @export var x_offset: float = 0.0
 ## Y offset of the camera when the lock is triggered
 @export var y_offset: float = 0.0
+## Enables and disables snapping
+@export var enabled: bool = true
 
 ## Reference for the camera
 @onready var camera: Camera = get_tree().get_first_node_in_group("Camera")
@@ -17,6 +19,7 @@ var dist: float = 250.0
 @onready var player: Player = get_tree().get_first_node_in_group("Player")
 
 func _process(_delta: float) -> void:
+	if !enabled: return
 	if position.distance_to(player.position) <= dist:
 		camera.camera_lock(position + Vector2(x_offset, y_offset))
 	else:

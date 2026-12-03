@@ -1,11 +1,11 @@
-[gd_scene format=3 uid="uid://dwyg3p0pa8qbv"]
+[gd_scene format=3 uid="uid://dp08tq6n3dqij"]
 
 [ext_resource type="PackedScene" uid="uid://dftrpkfy22rxb" path="res://Scenes/player.tscn" id="1_lc1oi"]
 [ext_resource type="Script" uid="uid://emsodnsdvq5u" path="res://Scripts/camera.gd" id="2_8od7v"]
 [ext_resource type="Texture2D" uid="uid://c36ed45isawfh" path="res://Sprites/vi.png" id="3_qc4db"]
 [ext_resource type="Script" uid="uid://c8hiptl74kks5" path="res://Scripts/explosive.gd" id="4_ys1qc"]
 [ext_resource type="Script" uid="uid://bpd4ds3uxq1sp" path="res://Scripts/arena.gd" id="5_5wyu1"]
-[ext_resource type="PackedScene" uid="uid://xtu40kendnu" path="res://Scenes/bandit.tscn" id="5_i3aeo"]
+[ext_resource type="PackedScene" path="res://Scenes/bandit.tscn" id="5_i3aeo"]
 [ext_resource type="Script" uid="uid://6welmi74eycg" path="res://Scripts/camera_lock.gd" id="7_5wyu1"]
 
 [sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_yv2td"]
@@ -21,10 +21,13 @@ size = Vector2(541, 120)
 [node name="Test" type="Node2D" unique_id=1991151697]
 
 [node name="Player" parent="." unique_id=1348164110 instance=ExtResource("1_lc1oi")]
+scale = Vector2(-1, 1)
 collision_layer = 6
+dash_cooldown = 1.0
 
 [node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=1844326981]
 position = Vector2(0, 111)
+collision_layer = 9
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=1984660717]
 shape = SubResource("WorldBoundaryShape2D_yv2td")
@@ -78,9 +81,9 @@ y_offset = -35.0
 
 [node name="ColorRect" type="ColorRect" parent="." unique_id=397041300]
 z_index = -200
-offset_left = -824.0
-offset_top = -573.0
-offset_right = 1113.0
+offset_left = -1847.0
+offset_top = -2540.0
+offset_right = 13132.0
 offset_bottom = 909.0
 color = Color(0.4509804, 0.4509804, 0.4509804, 1)
 

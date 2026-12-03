@@ -12,6 +12,7 @@ signal dead
 var current_agro: CombatCharacter
 var inanimate_agro: Node2D
 var arena: Arena
+var can_move: bool = true
 
 
 func _ready() -> void:
@@ -37,6 +38,7 @@ func take_damage(damage: int, source: DamageSource = null, take_offense: bool = 
 			inanimate_agro = source.owner
 
 
+@warning_ignore("unused_parameter")
 func die(damage_source: DamageSource = null) -> void:
 	super()
 	dead.emit()

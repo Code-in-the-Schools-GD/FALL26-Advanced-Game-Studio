@@ -48,7 +48,12 @@ func initial_debug_save() -> void:
 			SkipLoad.FADE_IN:
 				get_tree().change_scene_to_file.call_deferred("res://Scenes/main_menu.tscn")
 			SkipLoad.MENU:
-				get_tree().change_scene_to_file.call_deferred("res://Scenes/test.tscn")
+				var path: String
+				if debug_save.user_id.is_empty():
+					path = "res://Scenes/test.tscn"
+				else:
+					path = "res://Scenes/TestScenes/%s_test.tscn" % debug_save.user_id
+				get_tree().change_scene_to_file.call_deferred(path)
 	
 	if not debug_save.window_size_override.is_zero_approx():
 		get_window().size = debug_save.window_size_override

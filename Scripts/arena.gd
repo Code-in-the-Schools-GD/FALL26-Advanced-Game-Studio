@@ -8,6 +8,8 @@ signal wave_cleared
 ## The waves the player will fight [br]
 ## Can be done in scene (with nodes) or in the Inspector
 @export var waves: Array[Array]
+## Enables and disables enemy spawning
+@export var enabled: bool = true
 
 var current_wave: int
 var amount_defeated: int
@@ -31,7 +33,7 @@ func _ready() -> void:
 
 
 func start_arena(player: Player):
-	if player.arena != null or completed_arena:
+	if player.arena != null or completed_arena or !enabled:
 		return
 	
 	player.arena = self
@@ -64,7 +66,3 @@ func enemy_dead():
 	if amount_defeated >= waves[current_wave].size():
 		wave_cleared.emit()
 		amount_defeated = 0
-
-
-func _on_body_entered(body: Node2D) -> void:
-	start_arena(player_ref)
