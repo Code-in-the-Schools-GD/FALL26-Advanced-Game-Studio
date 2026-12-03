@@ -70,15 +70,16 @@ offset_bottom = 909.0
 color = Color(0.4509804, 0.4509804, 0.4509804, 1)
 
 [node name="Mage" parent="." unique_id=1975834421 instance=ExtResource("9_s16gs")]
-visible = false
 position = Vector2(-225, 41)
 
 [node name="Player" parent="." unique_id=1348164110 instance=ExtResource("1_s16gs")]
 position = Vector2(3, 80)
-max_health = 25
-health = 25
+dash_speed = 1500.0
+attack_cooldown = 0.0
+on_hit_iframe_time = 0.0
 
 [node name="Shanker" parent="." unique_id=23631475 instance=ExtResource("10_xkqm7")]
+visible = false
 position = Vector2(361, 71)
 
 [connection signal="body_entered" from="Arena" to="Arena" method="start_arena"]

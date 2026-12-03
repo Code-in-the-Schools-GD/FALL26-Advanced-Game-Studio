@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://dftrpkfy22rxb"]
 
 [ext_resource type="Script" uid="uid://cr8i703aeg5l3" path="res://Scripts/player.gd" id="1_cvnsp"]
-[ext_resource type="Texture2D" uid="uid://o74w3dkc73se" path="res://index.icon.png" id="2_6t5aa"]
+[ext_resource type="Texture2D" uid="uid://o74w3dkc73se" path="res://Sprites/index.icon.png" id="2_6t5aa"]
 [ext_resource type="Script" uid="uid://db4cl6r8sgm4u" path="res://Scripts/melee_attack.gd" id="3_vgqql"]
 [ext_resource type="Texture2D" uid="uid://dl7y6pojeicom" path="res://Sprites/Player.png" id="4_vgqql"]
 [ext_resource type="PackedScene" uid="uid://btkhn8tspxnln" path="res://Scenes/ui.tscn" id="5_fkybt"]
