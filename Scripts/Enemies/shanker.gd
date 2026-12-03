@@ -15,7 +15,7 @@ func _physics_process(delta: float) -> void:
 		if global_position.distance_to(current_agro.position) < 100:
 			if not $MeleeAttack.active:
 				$MeleeAttack.execute()
-		else:
+		elif not $MeleeAttack.active:
 			velocity.x = dir.x * 130
 		
 		for node: Node in get_children():

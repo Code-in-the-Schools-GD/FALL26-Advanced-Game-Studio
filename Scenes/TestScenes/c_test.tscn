@@ -6,8 +6,6 @@
 [ext_resource type="Script" uid="uid://bpd4ds3uxq1sp" path="res://Scripts/arena.gd" id="5_4spad"]
 [ext_resource type="PackedScene" uid="uid://xtu40kendnu" path="res://Scenes/Enemies/bandit.tscn" id="6_ewy3w"]
 [ext_resource type="Script" uid="uid://6welmi74eycg" path="res://Scripts/camera_lock.gd" id="7_tn35m"]
-[ext_resource type="Texture2D" uid="uid://0iuyxr166kfu" path="res://Resources/Textures/spotlight.tres" id="8_i76vq"]
-[ext_resource type="Script" uid="uid://cua7gqag1jeon" path="res://Scripts/spotlight.gd" id="9_muxhf"]
 [ext_resource type="PackedScene" uid="uid://bgiwymk7em3mi" path="res://Scenes/Enemies/mage.tscn" id="9_s16gs"]
 [ext_resource type="PackedScene" uid="uid://tq2v2la5kcvk" path="res://Scenes/Enemies/shanker.tscn" id="10_xkqm7"]
 
@@ -71,24 +69,16 @@ offset_right = 13132.0
 offset_bottom = 909.0
 color = Color(0.4509804, 0.4509804, 0.4509804, 1)
 
-[node name="SpotLight" type="PointLight2D" parent="." unique_id=717750111 node_paths=PackedStringArray("target")]
-position = Vector2(316, -202)
-rotation = 0.08726646
-scale = Vector2(3, 30)
-texture = ExtResource("8_i76vq")
-offset = Vector2(0, -30)
-script = ExtResource("9_muxhf")
-target = NodePath("..")
-metadata/_custom_type_script = "uid://cua7gqag1jeon"
-
 [node name="Mage" parent="." unique_id=1975834421 instance=ExtResource("9_s16gs")]
 visible = false
 position = Vector2(-225, 41)
 
 [node name="Player" parent="." unique_id=1348164110 instance=ExtResource("1_s16gs")]
+position = Vector2(3, 80)
 max_health = 25
 health = 25
 
 [node name="Shanker" parent="." unique_id=23631475 instance=ExtResource("10_xkqm7")]
+position = Vector2(361, 71)
 
 [connection signal="body_entered" from="Arena" to="Arena" method="start_arena"]

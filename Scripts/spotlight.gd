@@ -26,6 +26,8 @@ func _physics_process(delta: float) -> void:
 		queue_free()
 		return
 	
+	visible = target.visible
+	
 	position = target.position
 	point_pos = point_pos.lerp(target.position + offset * scale, delta)
 	#cr.position = point_pos
