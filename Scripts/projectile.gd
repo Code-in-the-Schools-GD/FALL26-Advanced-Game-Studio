@@ -19,7 +19,7 @@ func _ready() -> void:
 
 func _physics_process(delta: float) -> void:
 	if in_air:
-		velocity += get_gravity() * delta
+		velocity += get_gravity() * delta * 0.6
 		
 		if resource.can_rotate:
 			if is_zero_approx(velocity.x):
@@ -37,3 +37,4 @@ func land(on: Node2D):
 	in_air = false
 	if on is CombatCharacter:
 		on.take_damage(resource.damage, damage_source)
+		queue_free()
