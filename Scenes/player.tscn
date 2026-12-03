@@ -123,6 +123,11 @@ animations = [{
 [node name="Player" type="CharacterBody2D" unique_id=1348164110 groups=["Player"]]
 collision_layer = 14
 script = ExtResource("1_cvnsp")
+dash_speed = 2500.0
+attack_cooldown = 2.0
+max_health = 25
+health = 25
+on_hit_iframe_time = 0.5
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1646576369]
 position = Vector2(-1, -0.5)
@@ -138,7 +143,8 @@ texture = ExtResource("2_6t5aa")
 position = Vector2(17, -1)
 script = ExtResource("3_vgqql")
 attack_time = 0.05
-base_damage = 15
+attack_delay = 0.01
+base_damage = 20
 area = NodePath("Area2D")
 attribution = NodePath("..")
 metadata/_custom_type_script = "uid://db4cl6r8sgm4u"
@@ -168,6 +174,7 @@ texture_filter = 1
 position = Vector2(0, -3.9999998)
 scale = Vector2(0.4, 0.4)
 sprite_frames = SubResource("SpriteFrames_1dvcg")
-animation = &"die"
+animation = &"fight"
+autoplay = "default"
 
 [node name="UI" parent="." unique_id=404640745 instance=ExtResource("5_fkybt")]
