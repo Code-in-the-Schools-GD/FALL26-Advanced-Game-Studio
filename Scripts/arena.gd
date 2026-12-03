@@ -30,6 +30,10 @@ func _ready() -> void:
 		for enemy: Enemy in wave:
 			enemy.arena = self
 			enemy.disabled = true
+	
+	await get_tree().process_frame
+	if not get_overlapping_bodies().is_empty():
+		start_arena(player_ref)
 
 
 func start_arena(player: Player):
