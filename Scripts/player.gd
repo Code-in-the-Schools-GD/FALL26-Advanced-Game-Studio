@@ -44,7 +44,7 @@ func _process(_delta: float) -> void:
 	if Input.is_action_just_pressed("test_function_button"):
 		# The function to test things
 		testing_things_function()
-	if Input.is_action_just_pressed("mouse_1"):
+	if Input.is_action_just_pressed("mouse_1") and not is_dead:
 		attack(1)
 
 
@@ -53,7 +53,7 @@ func _physics_process(delta: float) -> void:
 		if experiences_gravity:
 			velocity += get_gravity() * delta
 	
-	if Input.is_action_just_pressed("Jump") and is_on_floor() and not dashing:
+	if Input.is_action_just_pressed("Jump") and is_on_floor() and not dashing and not is_dead:
 		velocity.y = jump_force
 	
 	var direction := Input.get_axis("Left", "Right")
@@ -72,7 +72,7 @@ func _physics_process(delta: float) -> void:
 			transform.x = Vector2(-1,0)
 	
 	# If the Player pushes the dash button they dash
-	if Input.is_action_just_pressed("Dash") and not dashing:
+	if Input.is_action_just_pressed("Dash") and not dashing and not is_dead:
 		if can_dash and direction:
 			can_dash = false
 			dashing = true
@@ -84,7 +84,7 @@ func _physics_process(delta: float) -> void:
 			can_dash = true
 	
 	# If the player pushes the crouch button they crouch
-	if Input.is_action_just_pressed("crouch") and not dashing:
+	if Input.is_action_just_pressed("crouch") and not dashing and not is_dead:
 		if can_crouch:
 			if not crouching:
 				crouching = true
