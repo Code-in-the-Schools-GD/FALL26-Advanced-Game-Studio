@@ -113,6 +113,8 @@ shape = SubResource("RectangleShape2D_t7dfo")
 
 [node name="Bandit" parent="Arena/Waves/Wave1" unique_id=50186996 instance=ExtResource("10_t2qym")]
 position = Vector2(426, 292)
+agro_dist = 400.0
+max_agro_dist = 550.0
 
 [node name="Shanker" parent="Arena/Waves/Wave1" unique_id=1975834421 instance=ExtResource("9_30pd2")]
 position = Vector2(582, 811)
@@ -122,6 +124,8 @@ position = Vector2(-176, 756)
 
 [node name="Bandit2" parent="Arena/Waves/Wave1" unique_id=354427335 instance=ExtResource("10_t2qym")]
 position = Vector2(473, 691)
+agro_dist = 400.0
+max_agro_dist = 550.0
 
 [node name="Feral" parent="Arena/Waves/Wave1" unique_id=343323916 instance=ExtResource("11_t7dfo")]
 position = Vector2(79, 830)
@@ -130,6 +134,10 @@ position = Vector2(79, 830)
 
 [node name="Bandit" parent="Arena/Waves/Wave2" unique_id=296759635 instance=ExtResource("10_t2qym")]
 position = Vector2(811, 294)
+agro_dist = 400.0
+max_agro_dist = 550.0
 
 [node name="Bandit2" parent="Arena/Waves/Wave2" unique_id=1718271859 instance=ExtResource("10_t2qym")]
 position = Vector2(-321, 292)
+agro_dist = 400.0
+max_agro_dist = 550.0
