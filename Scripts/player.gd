@@ -76,15 +76,24 @@ func _physics_process(delta: float) -> void:
 	
 	# If the Player pushes the dash button they dash
 	if Input.is_action_just_pressed("Dash") and not dashing and not is_dead:
+		var airtime: bool =  false
 		if can_dash and direction:
 			can_dash = false
 			dashing = true
 			invulnerable =  true
+			if not is_on_floor():
+				airtime = true
 			await get_tree().create_timer(0.175).timeout
 			dashing = false
 			invulnerable = false
-			await get_tree().create_timer(dash_cooldown).timeout
-			can_dash = true
+			if not airtime:
+				await get_tree().create_timer(dash_cooldown).timeout
+				can_dash = true
+			else:
+				airtime = false
+				await is_on_floor() == true
+				can_dash = true
+
 	
 	# If the player pushes the crouch button they crouch
 	if Input.is_action_just_pressed("crouch") and not dashing and not is_dead:
@@ -127,8 +136,10 @@ func decide_animation(dir: float) -> void:
 ## Does the melee attack
 func attack(melee_attack_damage: int, damage_source: DamageSource = null, take_offense := false) -> void:
 	$MeleeAttack.execute()
+	SoundManager.play_sfx("res://Sounds/NEW Hit -- MP3.mp3")
 	if not $MeleeAttack.active:
 		$AnimatedSprite2D.play("fight")
+
 
 
 @warning_ignore("unused_parameter")
