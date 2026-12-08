@@ -1,0 +1,68 @@
+[gd_scene format=3 uid="uid://bbhlj15y1jngn"]
+
+[ext_resource type="Script" uid="uid://cbjvjh4crmuql" path="res://Scripts/Enemies/shanker.gd" id="1_eiu2b"]
+[ext_resource type="Texture2D" uid="uid://0iuyxr166kfu" path="res://Resources/Textures/spotlight.tres" id="2_6ry3g"]
+[ext_resource type="Script" uid="uid://cua7gqag1jeon" path="res://Scripts/spotlight.gd" id="3_rjsu3"]
+[ext_resource type="Script" uid="uid://db4cl6r8sgm4u" path="res://Scripts/melee_attack.gd" id="4_05oj5"]
+[ext_resource type="Script" uid="uid://ds2grfpwk4heb" path="res://Scripts/attack_damage_source.gd" id="5_n5ohb"]
+[ext_resource type="Texture2D" uid="uid://1d7eexj3bkmg" path="res://Sprites/icon.svg" id="6_mbo6h"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_qd5lg"]
+
+[sub_resource type="Resource" id="Resource_68y44"]
+script = ExtResource("5_n5ohb")
+metadata/_custom_type_script = "uid://ds2grfpwk4heb"
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_tvnyc"]
+size = Vector2(19.666668, 20)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_yv2td"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("6_mbo6h")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[node name="Skeleton" type="CharacterBody2D" unique_id=1975834421 node_paths=PackedStringArray("spotlight")]
+scale = Vector2(3, 3)
+script = ExtResource("1_eiu2b")
+attack_cooldown = 1.0
+max_agro_dist = 825.0
+max_health = 5
+health = 5
+attack_damage = 25
+spotlight = NodePath("SpotLight")
+
+[node name="SpotLight" type="PointLight2D" parent="." unique_id=1823962364]
+top_level = true
+texture = ExtResource("2_6ry3g")
+script = ExtResource("3_rjsu3")
+metadata/_custom_type_script = "uid://cua7gqag1jeon"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=193417816]
+shape = SubResource("RectangleShape2D_qd5lg")
+
+[node name="MeleeAttack" type="Node2D" parent="." unique_id=879575178 node_paths=PackedStringArray("area")]
+script = ExtResource("4_05oj5")
+attack_time = 0.05
+attack_delay = 1.0
+area = NodePath("Area2D")
+damage_source = SubResource("Resource_68y44")
+metadata/_custom_type_script = "uid://db4cl6r8sgm4u"
+
+[node name="Area2D" type="Area2D" parent="MeleeAttack" unique_id=1954066850]
+collision_layer = 0
+collision_mask = 4
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="MeleeAttack/Area2D" unique_id=258055934]
+position = Vector2(7.833334, 0)
+shape = SubResource("RectangleShape2D_tvnyc")
+debug_color = Color(0.9965336, 0, 0.1937086, 0.41960785)
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=887965449]
+scale = Vector2(0.15625, 0.15625)
+sprite_frames = SubResource("SpriteFrames_yv2td")

@@ -17,6 +17,11 @@ func execute() -> void:
 	var summon = load(summon_path)
 	if is_inside_tree():
 		await get_tree().create_timer(attack_time).timeout
-		get_parent().add_child(summon.instantiate())
+		var new_summon: Enemy = summon.instantiate()
+		get_parent().add_child(new_summon)
+		new_summon.top_level = true
+		new_summon.position = get_parent().position
+		new_summon.can_move = false
 		await get_tree().create_timer(cooldown).timeout
+		new_summon.can_move = true
 	active = false

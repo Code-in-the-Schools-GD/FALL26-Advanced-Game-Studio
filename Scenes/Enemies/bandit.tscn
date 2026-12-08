@@ -20,6 +20,8 @@ radius = 20.0
 [node name="Bandit" type="CharacterBody2D" unique_id=50186996 node_paths=PackedStringArray("spotlight")]
 collision_layer = 4
 script = ExtResource("1_avrwa")
+agro_dist = 600.0
+max_agro_dist = 825.0
 spotlight = NodePath("SpotLight")
 metadata/_custom_type_script = "uid://rl0ojjsdvidr"
 

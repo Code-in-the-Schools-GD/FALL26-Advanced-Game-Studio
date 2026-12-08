@@ -19,14 +19,20 @@ animations = [{
 "speed": 5.0
 }]
 
-[node name="Necromancer" type="CharacterBody2D" unique_id=1975834421]
+[node name="Necromancer" type="CharacterBody2D" unique_id=1975834421 node_paths=PackedStringArray("spotlight")]
 scale = Vector2(3, 3)
 script = ExtResource("1_26d0y")
+agro_dist = 600.0
+max_agro_dist = 850.0
+max_health = 15
+health = 15
+spotlight = NodePath("SpotLight")
 
-[node name="SpotLight" type="PointLight2D" parent="." unique_id=1823962364]
+[node name="SpotLight" type="PointLight2D" parent="." unique_id=1823962364 node_paths=PackedStringArray("target")]
 top_level = true
 texture = ExtResource("2_h77hk")
 script = ExtResource("3_g6krf")
+target = NodePath("..")
 metadata/_custom_type_script = "uid://cua7gqag1jeon"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=193417816]
@@ -38,3 +44,4 @@ sprite_frames = SubResource("SpriteFrames_yv2td")
 
 [node name="SummonAttack" type="Node2D" parent="." unique_id=434531928]
 script = ExtResource("5_6rp3j")
+summon_path = "res://Scenes/Enemies/skeleton.tscn"

@@ -30,6 +30,7 @@ func _physics_process(delta: float) -> void:
 			jump_cooldown()
 			if not $MeleeAttack.active:
 				$MeleeAttack.execute()
+				SoundManager.play_sfx("res://Sounds/Sword Impact Sound.mp3", false, 55)
 		
 		if not can_jump and is_on_floor():
 			can_move = false

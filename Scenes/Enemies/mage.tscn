@@ -33,6 +33,8 @@ metadata/_custom_type_script = "uid://b0rbywig73kjc"
 [node name="Mage" type="CharacterBody2D" unique_id=1975834421 node_paths=PackedStringArray("spotlight")]
 scale = Vector2(3, 3)
 script = ExtResource("1_x1pj8")
+agro_dist = 600.0
+max_agro_dist = 825.0
 spotlight = NodePath("SpotLight")
 
 [node name="SpotLight" type="PointLight2D" parent="." unique_id=1823962364]
