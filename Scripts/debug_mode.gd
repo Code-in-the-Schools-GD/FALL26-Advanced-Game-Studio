@@ -56,7 +56,7 @@ func initial_debug_save() -> void:
 				SkipLoad.FADE_IN:
 					get_tree().change_scene_to_file.call_deferred("res://Scenes/main_menu.tscn")
 				SkipLoad.MENU:
-					get_tree().change_scene_to_file.call_deferred("res://Scenes/act_1.tscn")
+					get_tree().change_scene_to_file.call_deferred("res://Scenes/prologue.tscn")
 	
 	if not debug_save.window_size_override.is_zero_approx():
 		get_window().size = debug_save.window_size_override

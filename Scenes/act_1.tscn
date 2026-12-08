@@ -23,7 +23,7 @@ region = Rect2(568.1651, 6.6450195, 334.87286, 286.517)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_uq3xw"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_s0fvi"]
-size = Vector2(1280, 900)
+size = Vector2(1840, 408)
 
 [node name="Node2D" type="Node2D" unique_id=260043835]
 
@@ -85,6 +85,7 @@ script = ExtResource("8_s0fvi")
 metadata/_custom_type_script = "uid://bpd4ds3uxq1sp"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Arena" unique_id=225350648]
+position = Vector2(3, 246)
 shape = SubResource("RectangleShape2D_s0fvi")
 
 [node name="Waves" type="Node2D" parent="Arena" unique_id=530114051]

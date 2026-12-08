@@ -19,6 +19,8 @@ var completed_arena: bool = false
 
 
 func _ready() -> void:
+	body_entered.connect(start_arena)
+	
 	for wave_idx: int in $Waves.get_child_count():
 		for enemy: Enemy in $Waves.get_child(wave_idx).get_children():
 			if wave_idx > waves.size() - 1:
@@ -37,6 +39,7 @@ func _ready() -> void:
 
 
 func start_arena(player: Player):
+	print(player)
 	if player.arena != null or completed_arena or !enabled:
 		return
 	
@@ -48,8 +51,6 @@ func start_arena(player: Player):
 	for wave_idx: int in waves.size():
 		current_wave = wave_idx
 		var contents: Array[Enemy]
-		print(waves)
-		print(wave_idx)
 		contents.assign(waves[wave_idx])
 		
 		for enemy in contents:
@@ -63,6 +64,7 @@ func start_arena(player: Player):
 	
 	player.arena = null
 	completed_arena = true
+	Globals.continue_to_next_act()
 
 
 func enemy_dead():
