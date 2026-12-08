@@ -1,8 +1,8 @@
 [gd_scene format=3 uid="uid://daw1c7ixq8oc8"]
 
-[ext_resource type="Texture2D" uid="uid://ccbxaqa833ver" path="res://Sprites/foreground.png" id="1_u0vu3"]
+[ext_resource type="Texture2D" uid="uid://btwjlv3j7uk34" path="res://foreground.png" id="1_u0vu3"]
 [ext_resource type="Texture2D" uid="uid://d1h1m8dpddw4m" path="res://Sprites/middleground.png" id="2_wl3ap"]
-[ext_resource type="Texture2D" uid="uid://dwgf04x3a3ou8" path="res://Sprites/background2.png" id="3_bem4f"]
+[ext_resource type="Texture2D" uid="uid://cxl75gv6iftg3" path="res://background2.png" id="3_bem4f"]
 [ext_resource type="PackedScene" uid="uid://dftrpkfy22rxb" path="res://Scenes/player.tscn" id="4_wl3ap"]
 [ext_resource type="Script" uid="uid://emsodnsdvq5u" path="res://Scripts/camera.gd" id="5_jiqjm"]
 [ext_resource type="Texture2D" uid="uid://c34bl10u7yeqk" path="res://Sprites/ui.png" id="6_nim4c"]
@@ -10,8 +10,8 @@
 [ext_resource type="Script" uid="uid://6welmi74eycg" path="res://Scripts/camera_lock.gd" id="8_nim4c"]
 [ext_resource type="PackedScene" uid="uid://tq2v2la5kcvk" path="res://Scenes/Enemies/shanker.tscn" id="9_30pd2"]
 [ext_resource type="Script" uid="uid://bpd4ds3uxq1sp" path="res://Scripts/arena.gd" id="9_t2qym"]
-[ext_resource type="PackedScene" uid="uid://xtu40kendnu" path="res://Scenes/Enemies/bandit.tscn" id="10_t2qym"]
 [ext_resource type="PackedScene" uid="uid://bn2tcqiwbpgrj" path="res://Scenes/Enemies/feral.tscn" id="11_t7dfo"]
+[ext_resource type="PackedScene" uid="uid://xtu40kendnu" path="res://Scenes/Enemies/bandit.tscn" id="12_t2qym"]
 
 [sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_3bgkm"]
 
@@ -111,33 +111,25 @@ shape = SubResource("RectangleShape2D_t7dfo")
 
 [node name="Wave1" type="Node2D" parent="Arena/Waves" unique_id=1068242417]
 
-[node name="Bandit" parent="Arena/Waves/Wave1" unique_id=50186996 instance=ExtResource("10_t2qym")]
-position = Vector2(426, 292)
-agro_dist = 400.0
-max_agro_dist = 550.0
-
 [node name="Shanker" parent="Arena/Waves/Wave1" unique_id=1975834421 instance=ExtResource("9_30pd2")]
 position = Vector2(582, 811)
 
 [node name="Shanker2" parent="Arena/Waves/Wave1" unique_id=1559481568 instance=ExtResource("9_30pd2")]
 position = Vector2(-176, 756)
 
-[node name="Bandit2" parent="Arena/Waves/Wave1" unique_id=354427335 instance=ExtResource("10_t2qym")]
-position = Vector2(473, 691)
-agro_dist = 400.0
-max_agro_dist = 550.0
-
 [node name="Feral" parent="Arena/Waves/Wave1" unique_id=343323916 instance=ExtResource("11_t7dfo")]
 position = Vector2(79, 830)
 
+[node name="Bandit" parent="Arena/Waves/Wave1" unique_id=50186996 instance=ExtResource("12_t2qym")]
+position = Vector2(-244, 572)
+
+[node name="Bandit2" parent="Arena/Waves/Wave1" unique_id=2065800053 instance=ExtResource("12_t2qym")]
+position = Vector2(629, 653)
+
 [node name="Wave2" type="Node2D" parent="Arena/Waves" unique_id=1828305119]
 
-[node name="Bandit" parent="Arena/Waves/Wave2" unique_id=296759635 instance=ExtResource("10_t2qym")]
-position = Vector2(811, 294)
-agro_dist = 400.0
-max_agro_dist = 550.0
+[node name="Bandit" parent="Arena/Waves/Wave2" unique_id=1069575092 instance=ExtResource("12_t2qym")]
+position = Vector2(133, 576)
 
-[node name="Bandit2" parent="Arena/Waves/Wave2" unique_id=1718271859 instance=ExtResource("10_t2qym")]
-position = Vector2(-321, 292)
-agro_dist = 400.0
-max_agro_dist = 550.0
+[node name="Bandit2" parent="Arena/Waves/Wave2" unique_id=487852127 instance=ExtResource("12_t2qym")]
+position = Vector2(877, 649)

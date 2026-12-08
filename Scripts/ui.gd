@@ -6,6 +6,6 @@ func fade(out: bool = true, completion_frames: int = 60):
 	
 	for i in range(completion_frames):
 		$Control/ColorRect.self_modulate.a += 1.0 / completion_frames * (1 if out else -1)
-		await get_tree().process_frame
+		await Globals.get_tree().process_frame
 	
 	$Control/ColorRect.self_modulate.a = 1.0 if out else 0.0
