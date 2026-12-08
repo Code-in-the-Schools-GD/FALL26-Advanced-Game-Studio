@@ -3,6 +3,7 @@ class_name DebugSave extends Resource
 @export var debug_active: bool = false
 @export var user_id: String
 @export var skip_load: DebugModeController.SkipLoad
+@export var go_to_test: bool = true
 @export var window_size_override := Vector2.ZERO
 
 

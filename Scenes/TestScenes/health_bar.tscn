@@ -1,0 +1,27 @@
+[gd_scene format=3 uid="uid://brflcfycbegt8"]
+
+[ext_resource type="Texture2D" uid="uid://c34bl10u7yeqk" path="res://Sprites/ui.png" id="1_7epf1"]
+[ext_resource type="Script" uid="uid://card2pfq0ec3l" path="res://Scripts/texture_progress_bar.gd" id="2_ygh5t"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rtd4g"]
+atlas = ExtResource("1_7epf1")
+region = Rect2(780.8251, 314.24252, 284.81238, 292.4075)
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_1pu55"]
+load_path = "res://.godot/imported/ui.png-fe523705db8d431a342eb0d6b184efc8.ctex"
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_s6hto"]
+atlas = SubResource("CompressedTexture2D_1pu55")
+region = Rect2(568.1651, 6.6450195, 334.87286, 286.517)
+
+[node name="TextureProgressBar" type="TextureProgressBar" unique_id=960806602]
+offset_left = -957.0
+offset_top = -538.0
+offset_right = -623.0
+offset_bottom = -246.0
+value = 100.0
+fill_mode = 5
+texture_under = SubResource("AtlasTexture_rtd4g")
+texture_progress = SubResource("AtlasTexture_s6hto")
+texture_progress_offset = Vector2(-28.37, -3.29)
+script = ExtResource("2_ygh5t")

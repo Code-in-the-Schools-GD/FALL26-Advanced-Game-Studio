@@ -1,0 +1,47 @@
+[gd_scene format=3 uid="uid://clxchbklnsi85"]
+
+[ext_resource type="Script" uid="uid://dhul7qtrt03pl" path="res://Scripts/Enemies/necromancer.gd" id="1_26d0y"]
+[ext_resource type="Texture2D" uid="uid://0iuyxr166kfu" path="res://Resources/Textures/spotlight.tres" id="2_h77hk"]
+[ext_resource type="Script" uid="uid://cua7gqag1jeon" path="res://Scripts/spotlight.gd" id="3_g6krf"]
+[ext_resource type="Texture2D" uid="uid://1d7eexj3bkmg" path="res://Sprites/icon.svg" id="4_74yno"]
+[ext_resource type="Script" uid="uid://b7yy4x3adcfca" path="res://Scripts/Enemies/summon_attack.gd" id="5_6rp3j"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_qd5lg"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_yv2td"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("4_74yno")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[node name="Necromancer" type="CharacterBody2D" unique_id=1975834421 node_paths=PackedStringArray("spotlight")]
+scale = Vector2(3, 3)
+script = ExtResource("1_26d0y")
+agro_dist = 600.0
+max_agro_dist = 850.0
+max_health = 15
+health = 15
+spotlight = NodePath("SpotLight")
+
+[node name="SpotLight" type="PointLight2D" parent="." unique_id=1823962364 node_paths=PackedStringArray("target")]
+top_level = true
+texture = ExtResource("2_h77hk")
+script = ExtResource("3_g6krf")
+target = NodePath("..")
+metadata/_custom_type_script = "uid://cua7gqag1jeon"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=193417816]
+shape = SubResource("RectangleShape2D_qd5lg")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=887965449]
+scale = Vector2(0.15625, 0.15625)
+sprite_frames = SubResource("SpriteFrames_yv2td")
+
+[node name="SummonAttack" type="Node2D" parent="." unique_id=434531928]
+script = ExtResource("5_6rp3j")
+summon_path = "res://Scenes/Enemies/skeleton.tscn"

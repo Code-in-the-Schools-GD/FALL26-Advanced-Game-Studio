@@ -42,18 +42,21 @@ func initial_debug_save() -> void:
 	log_message("Debug active!", "DM")
 	
 	if get_tree().current_scene.name == &"FadeIn":
-		match debug_save.skip_load:
-			SkipLoad.NONE:
-				pass
-			SkipLoad.FADE_IN:
-				get_tree().change_scene_to_file.call_deferred("res://Scenes/main_menu.tscn")
-			SkipLoad.MENU:
-				var path: String
-				if debug_save.user_id.is_empty():
-					path = "res://Scenes/test.tscn"
-				else:
-					path = "res://Scenes/TestScenes/%s_test.tscn" % debug_save.user_id
-				get_tree().change_scene_to_file.call_deferred(path)
+		if debug_save.go_to_test:
+			var path: String
+			if debug_save.user_id.is_empty():
+				path = "res://Scenes/test.tscn"
+			else:
+				path = "res://Scenes/TestScenes/%s_test.tscn" % debug_save.user_id
+			get_tree().change_scene_to_file.call_deferred(path)
+		else:
+			match debug_save.skip_load:
+				SkipLoad.NONE:
+					pass
+				SkipLoad.FADE_IN:
+					get_tree().change_scene_to_file.call_deferred("res://Scenes/main_menu.tscn")
+				SkipLoad.MENU:
+					get_tree().change_scene_to_file.call_deferred("res://Scenes/prologue.tscn")
 	
 	if not debug_save.window_size_override.is_zero_approx():
 		get_window().size = debug_save.window_size_override

@@ -1,24 +1,143 @@
 [gd_scene format=3 uid="uid://daw1c7ixq8oc8"]
 
-[ext_resource type="Texture2D" uid="uid://ccbxaqa833ver" path="res://foreground.png" id="1_u0vu3"]
-[ext_resource type="Texture2D" uid="uid://d1h1m8dpddw4m" path="res://middleground.png" id="2_wl3ap"]
-[ext_resource type="Texture2D" uid="uid://dwgf04x3a3ou8" path="res://background2.png" id="3_bem4f"]
+[ext_resource type="Texture2D" uid="uid://ccbxaqa833ver" path="res://Sprites/foreground.png" id="1_u0vu3"]
+[ext_resource type="Texture2D" uid="uid://d1h1m8dpddw4m" path="res://Sprites/middleground.png" id="2_wl3ap"]
+[ext_resource type="Texture2D" uid="uid://dwgf04x3a3ou8" path="res://Sprites/background2.png" id="3_bem4f"]
+[ext_resource type="PackedScene" uid="uid://dftrpkfy22rxb" path="res://Scenes/player.tscn" id="4_wl3ap"]
+[ext_resource type="Script" uid="uid://emsodnsdvq5u" path="res://Scripts/camera.gd" id="5_jiqjm"]
+[ext_resource type="Texture2D" uid="uid://c34bl10u7yeqk" path="res://Sprites/ui.png" id="6_nim4c"]
+[ext_resource type="Script" uid="uid://card2pfq0ec3l" path="res://Scripts/texture_progress_bar.gd" id="7_rt4ci"]
+[ext_resource type="Script" uid="uid://6welmi74eycg" path="res://Scripts/camera_lock.gd" id="8_nim4c"]
+[ext_resource type="PackedScene" uid="uid://tq2v2la5kcvk" path="res://Scenes/Enemies/shanker.tscn" id="9_30pd2"]
+[ext_resource type="Script" uid="uid://bpd4ds3uxq1sp" path="res://Scripts/arena.gd" id="9_t2qym"]
+[ext_resource type="PackedScene" uid="uid://xtu40kendnu" path="res://Scenes/Enemies/bandit.tscn" id="10_t2qym"]
+[ext_resource type="PackedScene" uid="uid://bn2tcqiwbpgrj" path="res://Scenes/Enemies/feral.tscn" id="11_t7dfo"]
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_3bgkm"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_3bgkm"]
+size = Vector2(150, 790)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ghkf2"]
+atlas = ExtResource("6_nim4c")
+region = Rect2(780.8251, 314.24252, 284.81238, 292.4075)
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_1pu55"]
+load_path = "res://.godot/imported/ui.png-fe523705db8d431a342eb0d6b184efc8.ctex"
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_30pd2"]
+atlas = SubResource("CompressedTexture2D_1pu55")
+region = Rect2(568.1651, 6.6450195, 334.87286, 286.517)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_t7dfo"]
+size = Vector2(1840, 408)
 
 [node name="Prologue" type="Node2D" unique_id=514133810]
 
 [node name="Foreground" type="Sprite2D" parent="." unique_id=1589504419]
-position = Vector2(578, 317)
-scale = Vector2(0.60729164, 0.63703704)
+z_index = 6
+position = Vector2(284.99997, 801)
 texture = ExtResource("1_u0vu3")
 
 [node name="Middleground" type="Sprite2D" parent="." unique_id=2001915265]
 z_index = -1
-position = Vector2(583.00006, 332.81247)
-scale = Vector2(0.6013672, 0.60520834)
+position = Vector2(290.00006, 816.81244)
 texture = ExtResource("2_wl3ap")
 
 [node name="Background2" type="Sprite2D" parent="." unique_id=2045646808]
 z_index = -2
-position = Vector2(581.00006, 321.99997)
-scale = Vector2(0.6117187, 0.6203704)
+position = Vector2(288.00006, 806)
 texture = ExtResource("3_bem4f")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=428484030]
+position = Vector2(-282.75012, 300)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=1886077086]
+position = Vector2(548, 611)
+shape = SubResource("WorldBoundaryShape2D_3bgkm")
+
+[node name="StaticBody2D2" type="StaticBody2D" parent="." unique_id=884444546]
+position = Vector2(-282.75012, 300)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D2" unique_id=75124437]
+position = Vector2(1619.7501, 451)
+shape = SubResource("RectangleShape2D_3bgkm")
+
+[node name="StaticBody2D2" type="StaticBody2D" parent="StaticBody2D2" unique_id=814346739]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D2/StaticBody2D2" unique_id=245405341]
+position = Vector2(-448.24988, 430)
+shape = SubResource("RectangleShape2D_3bgkm")
+
+[node name="Player" parent="." unique_id=1348164110 instance=ExtResource("4_wl3ap")]
+position = Vector2(309.24988, 777)
+dash_cooldown = 0.5
+on_hit_iframe_time = 0.0
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1597785152 groups=["Camera"]]
+position = Vector2(262, -749)
+script = ExtResource("5_jiqjm")
+
+[node name="TextureProgressBar" type="TextureProgressBar" parent="Camera2D" unique_id=1311074462]
+z_index = 4096
+offset_left = -957.0
+offset_top = -538.0
+offset_right = -623.0
+offset_bottom = -246.0
+value = 100.0
+fill_mode = 5
+texture_under = SubResource("AtlasTexture_ghkf2")
+texture_progress = SubResource("AtlasTexture_30pd2")
+texture_progress_offset = Vector2(-28.37, -3.29)
+script = ExtResource("7_rt4ci")
+metadata/_edit_use_anchors_ = true
+
+[node name="Node2D" type="Node2D" parent="." unique_id=1754592469]
+position = Vector2(282, 812)
+script = ExtResource("8_nim4c")
+dist = 15000000.0
+
+[node name="Arena" type="Area2D" parent="." unique_id=1058642383]
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("9_t2qym")
+metadata/_custom_type_script = "uid://bpd4ds3uxq1sp"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Arena" unique_id=1179730893]
+position = Vector2(297, 1009)
+shape = SubResource("RectangleShape2D_t7dfo")
+
+[node name="Waves" type="Node2D" parent="Arena" unique_id=2032622002]
+
+[node name="Wave1" type="Node2D" parent="Arena/Waves" unique_id=1068242417]
+
+[node name="Bandit" parent="Arena/Waves/Wave1" unique_id=50186996 instance=ExtResource("10_t2qym")]
+position = Vector2(426, 292)
+agro_dist = 400.0
+max_agro_dist = 550.0
+
+[node name="Shanker" parent="Arena/Waves/Wave1" unique_id=1975834421 instance=ExtResource("9_30pd2")]
+position = Vector2(582, 811)
+
+[node name="Shanker2" parent="Arena/Waves/Wave1" unique_id=1559481568 instance=ExtResource("9_30pd2")]
+position = Vector2(-176, 756)
+
+[node name="Bandit2" parent="Arena/Waves/Wave1" unique_id=354427335 instance=ExtResource("10_t2qym")]
+position = Vector2(473, 691)
+agro_dist = 400.0
+max_agro_dist = 550.0
+
+[node name="Feral" parent="Arena/Waves/Wave1" unique_id=343323916 instance=ExtResource("11_t7dfo")]
+position = Vector2(79, 830)
+
+[node name="Wave2" type="Node2D" parent="Arena/Waves" unique_id=1828305119]
+
+[node name="Bandit" parent="Arena/Waves/Wave2" unique_id=296759635 instance=ExtResource("10_t2qym")]
+position = Vector2(811, 294)
+agro_dist = 400.0
+max_agro_dist = 550.0
+
+[node name="Bandit2" parent="Arena/Waves/Wave2" unique_id=1718271859 instance=ExtResource("10_t2qym")]
+position = Vector2(-321, 292)
+agro_dist = 400.0
+max_agro_dist = 550.0

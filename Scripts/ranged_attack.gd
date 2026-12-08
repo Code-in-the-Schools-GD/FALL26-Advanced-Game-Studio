@@ -1,6 +1,8 @@
 class_name RangedAttack extends Attack
 
 
+@export var projectile: ProjectileResource = preload("res://Resources/Projectiles/flop.tres")
+
 @export var strength_multiplier = 1.0
 @export var max_pullback: float = 4.0
 
@@ -30,7 +32,7 @@ func try_shooting(in_direction: Vector2) -> void:
 
 
 func get_currently_selected() -> ProjectileResource:
-	return preload("res://Resources/Projectiles/flop.tres")
+	return projectile
 
 
 func get_strength() -> float:
@@ -51,7 +53,9 @@ func get_target() -> Node2D:
 
 
 func calculate_dir(starting_pos: Vector2, target: Vector2, strength: float) -> Vector2:
-	var g: float = 0.6 * -get_character().get_gravity().y
+	var g: float = 0.0
+	if get_currently_selected().experiences_gravity:
+		g = 0.6 * -get_character().get_gravity().y
 	
 	var displacement: Vector2 = target - starting_pos
 	displacement.y *= -1

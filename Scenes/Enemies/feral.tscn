@@ -28,7 +28,7 @@ animations = [{
 }]
 
 [node name="Feral" type="CharacterBody2D" unique_id=1975834421 node_paths=PackedStringArray("spotlight")]
-scale = Vector2(3, 3)
+scale = Vector2(2.2, 2.2)
 script = ExtResource("1_bvhir")
 lunge_cooldown = 5
 agro_dist = 600.0
