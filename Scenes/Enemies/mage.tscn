@@ -21,11 +21,15 @@ animations = [{
 "speed": 5.0
 }]
 
-[sub_resource type="Resource" id="Resource_4sc4v"]
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_7h8o3"]
+load_path = "res://.godot/imported/star_2.png-292f1e217b3331e875385084fb2bb184.ctex"
+
+[sub_resource type="Resource" id="Resource_1vcvb"]
 script = ExtResource("7_cg0id")
-proj_name = "Firebolt"
+proj_name = "Fireball"
 experiences_gravity = false
-damage = 2
+texture = SubResource("CompressedTexture2D_7h8o3")
+damage = 5
 collision_size = Vector2(15, 15)
 area_collision_size = Vector2(15, 15)
 metadata/_custom_type_script = "uid://b0rbywig73kjc"
@@ -52,6 +56,6 @@ sprite_frames = SubResource("SpriteFrames_yv2td")
 
 [node name="RangedAttack" type="Node2D" parent="." unique_id=61215478 node_paths=PackedStringArray("attribution")]
 script = ExtResource("5_1vcvb")
-projectile = SubResource("Resource_4sc4v")
+projectile = SubResource("Resource_1vcvb")
 attribution = NodePath("..")
 metadata/_custom_type_script = "uid://e8bf18h3y0co"

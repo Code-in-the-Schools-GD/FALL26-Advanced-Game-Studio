@@ -3,8 +3,10 @@
 [ext_resource type="PackedScene" uid="uid://dftrpkfy22rxb" path="res://Scenes/player.tscn" id="1_s16gs"]
 [ext_resource type="Script" uid="uid://emsodnsdvq5u" path="res://Scripts/camera.gd" id="2_xkqm7"]
 [ext_resource type="Texture2D" uid="uid://c36ed45isawfh" path="res://Sprites/vi.png" id="3_h3ywy"]
+[ext_resource type="PackedScene" uid="uid://ih8y1bhxn1el" path="res://Scenes/Enemies/bossman.tscn" id="6_mclml"]
 [ext_resource type="PackedScene" uid="uid://clxchbklnsi85" path="res://Scenes/Enemies/necromancer.tscn" id="7_7v48o"]
 [ext_resource type="Script" uid="uid://6welmi74eycg" path="res://Scripts/camera_lock.gd" id="7_tn35m"]
+[ext_resource type="PackedScene" uid="uid://bgiwymk7em3mi" path="res://Scenes/Enemies/mage.tscn" id="9_s16gs"]
 
 [sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_yv2td"]
 
@@ -42,4 +44,11 @@ color = Color(0.4509804, 0.4509804, 0.4509804, 1)
 position = Vector2(3, 80)
 
 [node name="Necromancer" parent="." unique_id=845505974 instance=ExtResource("7_7v48o")]
+visible = false
 position = Vector2(-448, -11)
+
+[node name="Bossman" parent="." unique_id=1975834421 instance=ExtResource("6_mclml")]
+position = Vector2(-557, 50)
+
+[node name="Mage" parent="." unique_id=387416225 instance=ExtResource("9_s16gs")]
+visible = false

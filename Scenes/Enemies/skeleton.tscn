@@ -34,7 +34,7 @@ attack_cooldown = 1.0
 max_agro_dist = 825.0
 max_health = 5
 health = 5
-attack_damage = 25
+attack_damage = 2
 spotlight = NodePath("SpotLight")
 
 [node name="SpotLight" type="PointLight2D" parent="." unique_id=1823962364]
