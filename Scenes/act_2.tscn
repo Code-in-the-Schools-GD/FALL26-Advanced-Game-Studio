@@ -1,10 +1,21 @@
 [gd_scene format=3 uid="uid://cf27rmrtpr47m"]
 
-[ext_resource type="Texture2D" uid="uid://c1t4ctshdtmue" path="res://Sprites/cawdors_castle.png" id="1_6k7ds"]
+[ext_resource type="Texture2D" uid="uid://h51trqo83sc8" path="res://Sprites/epil middleground.png" id="1_cclew"]
+[ext_resource type="Texture2D" uid="uid://8w2i3w1sbh5c" path="res://Sprites/epil foreground.png" id="2_2aqly"]
+[ext_resource type="Texture2D" uid="uid://c2o0pd0c6o6mp" path="res://Sprites/epil background.png" id="3_i751s"]
 
 [node name="Act2" type="Node2D" unique_id=454022877]
 
-[node name="CawdorsCastle" type="Sprite2D" parent="." unique_id=568785152]
-position = Vector2(587, 326)
-scale = Vector2(0.6010417, 0.59444445)
-texture = ExtResource("1_6k7ds")
+[node name="EpilMiddleground" type="Sprite2D" parent="." unique_id=316316916]
+z_index = 3
+position = Vector2(957, 549)
+texture = ExtResource("1_cclew")
+
+[node name="EpilForeground" type="Sprite2D" parent="." unique_id=1057954992]
+z_index = 4
+position = Vector2(967, 542)
+texture = ExtResource("2_2aqly")
+
+[node name="EpilBackground" type="Sprite2D" parent="." unique_id=133553539]
+position = Vector2(958, 542)
+texture = ExtResource("3_i751s")

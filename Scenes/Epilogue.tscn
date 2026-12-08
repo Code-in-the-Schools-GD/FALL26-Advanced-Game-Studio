@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://de3ec0v4br2rr"]
+
+[ext_resource type="Texture2D" uid="uid://c2o0pd0c6o6mp" path="res://Sprites/epil background.png" id="1_d4whh"]
+[ext_resource type="Texture2D" uid="uid://h51trqo83sc8" path="res://Sprites/epil middleground.png" id="2_2yqj0"]
+[ext_resource type="Texture2D" uid="uid://8w2i3w1sbh5c" path="res://Sprites/epil foreground.png" id="3_3mwuy"]
+
+[node name="Epilogue" type="Node2D" unique_id=1613581525]
+
+[node name="EpilBackground" type="Sprite2D" parent="." unique_id=947843944]
+position = Vector2(968, 544)
+texture = ExtResource("1_d4whh")
+
+[node name="EpilMiddleground" type="Sprite2D" parent="." unique_id=1684342324]
+position = Vector2(964.5, 544)
+scale = Vector2(1.0036458, 1)
+texture = ExtResource("2_2yqj0")
+
+[node name="EpilForeground" type="Sprite2D" parent="." unique_id=2701318]
+position = Vector2(963, 537)
+texture = ExtResource("3_3mwuy")
