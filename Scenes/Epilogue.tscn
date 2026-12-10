@@ -187,3 +187,5 @@ autoplay = "default"
 position = Vector2(0, 270)
 scale = Vector2(110, 1)
 shape = SubResource("RectangleShape2D_uq3xw")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=2100396214]

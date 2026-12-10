@@ -5,7 +5,7 @@ extends Node
 var time : float = 0.0
 var timer : float = 0.0
 var counter : int = 0
-var epilogue = preload("res://Scenes/epilogue.tscn")
+var epilogue = preload("res://Scenes/Epilogue.tscn")
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	pass # Replace with function body.
@@ -20,10 +20,11 @@ func _physics_process(delta: float) -> void:
 		counter += 1
 		timer = 0
 	else:
-		if time < 29.0:
-			output.texture = ResourceLoader.load_threaded_get("res://Sprites/Stages/Epilogue/output/"+ str(counter+1)+ ".png")
-			counter += 1
-		else:
-			get_tree().change_scene_to_packed(epilogue)
+		if time > 25.0:
+			if time <= 29.0:
+				output.texture = ResourceLoader.load_threaded_get("res://Sprites/Stages/Epilogue/output/"+ str(counter+1)+ ".png")
+				counter += 1
+			else:
+				get_tree().change_scene_to_packed(epilogue)
 	time += delta
 	timer += delta
