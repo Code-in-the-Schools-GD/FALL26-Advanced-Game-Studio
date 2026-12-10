@@ -32,6 +32,7 @@ func play_music(volume_percent: float = 100.0, bus: String = "Master"):
 	audio_player.volume_linear = volume_percent / 100
 	audio_player.play()
 	while audio_player.playing:
-		await get_tree().create_timer(0.1).timeout
+		await get_tree().process_frame
 	if do_music:
 		play_music(volume_percent, bus)
+	audio_player.queue_free()

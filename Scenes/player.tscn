@@ -4,10 +4,15 @@
 [ext_resource type="Texture2D" uid="uid://o74w3dkc73se" path="res://index.icon.png" id="2_6t5aa"]
 [ext_resource type="Script" uid="uid://db4cl6r8sgm4u" path="res://Scripts/melee_attack.gd" id="3_vgqql"]
 [ext_resource type="Texture2D" uid="uid://dl7y6pojeicom" path="res://Sprites/Player.png" id="4_vgqql"]
+[ext_resource type="Script" uid="uid://dxcor5klm0ywh" path="res://Scripts/player_damage_source.gd" id="4_x3wgy"]
 [ext_resource type="PackedScene" uid="uid://btkhn8tspxnln" path="res://Scenes/ui.tscn" id="5_fkybt"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_3bgkm"]
 size = Vector2(38, 50)
+
+[sub_resource type="Resource" id="Resource_s0fvi"]
+script = ExtResource("4_x3wgy")
+metadata/_custom_type_script = "uid://dxcor5klm0ywh"
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_fkybt"]
 size = Vector2(99, 45)
@@ -147,6 +152,7 @@ attack_time = 0.05
 attack_delay = 0.01
 area = NodePath("Area2D")
 attribution = NodePath("..")
+damage_source = SubResource("Resource_s0fvi")
 cooldown = 1.0
 metadata/_custom_type_script = "uid://db4cl6r8sgm4u"
 
