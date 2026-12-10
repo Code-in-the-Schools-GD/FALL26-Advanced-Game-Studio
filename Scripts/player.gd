@@ -64,6 +64,7 @@ func _physics_process(delta: float) -> void:
 		if dashing:
 			velocity.y = 0
 		velocity.x = direction * dash_speed if dashing else speed * direction
+		SoundManager.play_sfx("res://Sounds/Player Run -- MP3.mp3")
 	else:
 		velocity.x = move_toward(velocity.x, 0, speed / 1.0 if is_on_floor() else 10.0)
 	
@@ -91,7 +92,8 @@ func _physics_process(delta: float) -> void:
 				can_dash = true
 			else:
 				airtime = false
-				await is_on_floor() == true
+				while not is_on_floor():
+					await get_tree().process_frame
 				can_dash = true
 
 	

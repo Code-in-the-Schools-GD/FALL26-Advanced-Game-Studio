@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://csilawqixm7dr"
+path="res://.godot/imported/Player Death -- MP3.mp3-56e03a6f80efcd9257a2d5d0f2cb3e9a.mp3str"
+
+[deps]
+
+source_file="res://Sounds/Player Death -- MP3.mp3"
+dest_files=["res://.godot/imported/Player Death -- MP3.mp3-56e03a6f80efcd9257a2d5d0f2cb3e9a.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

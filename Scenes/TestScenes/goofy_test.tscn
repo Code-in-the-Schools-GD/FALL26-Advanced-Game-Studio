@@ -14,10 +14,10 @@
 
 [sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_yv2td"]
 
-[sub_resource type="GDScript" id="GDScript_rtd4g"]
+[sub_resource type="GDScript" id="GDScript_i3aeo"]
 
-[sub_resource type="Resource" id="Resource_1pu55"]
-script = SubResource("GDScript_rtd4g")
+[sub_resource type="Resource" id="Resource_s6hto"]
+script = SubResource("GDScript_i3aeo")
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_yb21e"]
 size = Vector2(541, 120)
@@ -49,7 +49,7 @@ position = Vector2(138, 134)
 collision_layer = 0
 collision_mask = 4
 script = ExtResource("4_auww3")
-damage_source = SubResource("Resource_1pu55")
+damage_source = SubResource("Resource_s6hto")
 strength = 500.0
 trap = true
 trap_delay = 1.0
