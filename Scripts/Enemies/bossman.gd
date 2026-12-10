@@ -1,5 +1,7 @@
 extends Enemy
+class_name YellowKing
 
+## Enum of the Boss's states
 enum States {
 	IDLE,
 	SUMMONING,
@@ -7,30 +9,46 @@ enum States {
 	RANGED_ATTACK
 }
 
+## reference to the animated sprite
 @onready var animated_sprite_2d: AnimatedSprite2D = $AnimatedSprite2D
 
+## Max number of total summons ALL enemys can make, is shared
 static var TRUE_MAX_SUMMONS: int = 10
+## Max number of summons THIS enemy can make, does not override [member TRUE_MAX_SUMMONS]
 const MAX_SUMMONS: int = 3
+## The number of summons the enemy currently has spawned, cannot excede [member MAX_SUMMONS] or [member TRUE_MAX_SUMMONS]
 var current_summons: int = 0
 
+## The current state of the boss, uses [member States]
 var state: States = States.IDLE
 
+## Can the boss fire a projectile?
 var can_fire: bool = true
+## Can the boss summon an enemy?
 var can_summon: bool = true
+## Can the boss change states?
 var can_swap: bool = true
+## Can the boss use a melee attack?
 var can_melee: bool = true
 
+## Cooldown for ranged attacks
 @export var ranged_cooldown: float = 1.5
+## Cooldown for summoning
 @export var summoning_cooldown: float = 30
+## Cooldown for swapping states
 @export var swapping_cooldown: float = 5
+## Cooldown for melee attacks
 @export var swipping_cooldown: float = 1
+## Delay for melee attacks
 @export var melee_attack_delay: float = 0.1
 
+## Override of enemy take_damage to avoid summon self-damage
 func take_damage(damage: int, source: DamageSource = null, take_offense: bool = true) -> void:
 	if source.owner is Enemy:
 		return
 	super(damage, source, take_offense)
 
+## Override of death function to not destroy summons on death
 func die(damage_source: DamageSource = null) -> void:
 	for i: Enemy in get_children().filter(func e(a): return a is Enemy):
 		i.reparent(get_tree().current_scene)
@@ -58,7 +76,7 @@ func _physics_process(delta: float) -> void:
 				animated_sprite_2d.play("melee")
 				if global_position.distance_to(current_agro.position) < 100:
 					if not $MeleeAttack.active and can_melee:
-						melee_cooldown()
+						_melee_cooldown()
 						await get_tree().create_timer(melee_attack_delay).timeout
 						$MeleeAttack.execute()
 						SoundManager.play_sfx("res://Sounds/Sword Impact Sound.mp3", false, 55)
@@ -73,7 +91,7 @@ func _physics_process(delta: float) -> void:
 					$RangedAttack.active = false
 					velocity.x = -dir.x * 130
 				elif can_fire:
-					fire_cooldown()
+					_fire_cooldown()
 					$RangedAttack.execute()
 			States.SUMMONING:
 				if global_position.distance_to(current_agro.position) < 300:
@@ -84,7 +102,7 @@ func _physics_process(delta: float) -> void:
 				elif can_summon and current_summons < MAX_SUMMONS and current_summons < TRUE_MAX_SUMMONS:
 					animated_sprite_2d.play("summon")
 					can_swap = false
-					summon_cooldown()
+					_summon_cooldown()
 					match randi_range(1,3):
 						1: 
 							$SummonAttack.summon_path = "res://Scenes/Enemies/mage.tscn"
@@ -102,24 +120,25 @@ func _physics_process(delta: float) -> void:
 	else:
 		state = States.IDLE
 
-func fire_cooldown():
+func _fire_cooldown():
 	can_fire = false
 	if is_inside_tree():
 		await get_tree().create_timer(ranged_cooldown).timeout
 	can_fire = true
 
-func melee_cooldown():
+func _melee_cooldown():
 	can_melee = false
 	if is_inside_tree():
 		await get_tree().create_timer(swipping_cooldown).timeout
 	can_melee = true
 	
-func summon_cooldown():
+func _summon_cooldown():
 	can_summon = false
 	if is_inside_tree():
 		await get_tree().create_timer(summoning_cooldown).timeout
 	can_summon = true
 
+## Changes the enemy's state to a random one
 func swap():
 	can_swap = false
 	var rand = randi_range(1,4)
