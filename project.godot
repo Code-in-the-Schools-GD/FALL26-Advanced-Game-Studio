@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="Stage Fright"
-config/version="0.0.2"
+config/version="0.0.3"
 config/tags=PackedStringArray("omnipresence_studio")
 run/main_scene="uid://dgcnxk55xxdhf"
 config/use_custom_user_dir=true
@@ -29,7 +29,6 @@ buses/default_bus_layout="uid://dcuwmkxohvkv8"
 Globals="*uid://cpppy085qotjq"
 DebugMode="*uid://b8b7wsroerlgs"
 SoundManager="*uid://dqh3qa0d02pge"
-AudioManagement="*uid://jf8wnlcjc1ne"
 
 [display]
 
