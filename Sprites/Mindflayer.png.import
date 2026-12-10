@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cxl75gv6iftg3"
-path="res://.godot/imported/background2.png-f31d5d1d201be48ff8d6f3f822c6d3f0.ctex"
+uid="uid://cofbat3o0wldk"
+path="res://.godot/imported/Mindflayer.png-4cf4593555e7e5e6829d07d27d56bb84.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://background2.png"
-dest_files=["res://.godot/imported/background2.png-f31d5d1d201be48ff8d6f3f822c6d3f0.ctex"]
+source_file="res://Sprites/Mindflayer.png"
+dest_files=["res://.godot/imported/Mindflayer.png-4cf4593555e7e5e6829d07d27d56bb84.ctex"]
 
 [params]
 

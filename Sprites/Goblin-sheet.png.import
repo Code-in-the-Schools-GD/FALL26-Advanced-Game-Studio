@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://btwjlv3j7uk34"
-path="res://.godot/imported/foreground.png-2f01737783171ba7340b48a5028ba5e9.ctex"
+uid="uid://l8ijvchs3cr7"
+path="res://.godot/imported/Goblin-sheet.png-5c43d22f0f615681623d42665024d4d6.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://foreground.png"
-dest_files=["res://.godot/imported/foreground.png-2f01737783171ba7340b48a5028ba5e9.ctex"]
+source_file="res://Sprites/Goblin-sheet.png"
+dest_files=["res://.godot/imported/Goblin-sheet.png-5c43d22f0f615681623d42665024d4d6.ctex"]
 
 [params]
 

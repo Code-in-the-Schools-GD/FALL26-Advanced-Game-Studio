@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="ProjectileAttribute" format=3 uid="uid://nwt2m0wg3l8d"]
+
+[ext_resource type="Script" uid="uid://y1ombpn5v45t" path="res://Scripts/projectile_attribute.gd" id="1_yhme5"]
+
+[resource]
+script = ExtResource("1_yhme5")
+attribute_name = "Fire"
+parameters = Dictionary[String, Variant]({
+"strength": 5.0
+})
+metadata/_custom_type_script = "uid://y1ombpn5v45t"

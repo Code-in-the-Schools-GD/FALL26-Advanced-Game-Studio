@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://debl8fdwl8ufn"
-path="res://.godot/imported/middleground.png-6e51ae1914cb7ac7dfa82285bd794e09.ctex"
+uid="uid://bhy5xbdp58mmw"
+path="res://.godot/imported/base_arrow.png-1037e08674c97ec0da1f4febca4e5259.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://middleground.png"
-dest_files=["res://.godot/imported/middleground.png-6e51ae1914cb7ac7dfa82285bd794e09.ctex"]
+source_file="res://Sprites/base_arrow.png"
+dest_files=["res://.godot/imported/base_arrow.png-1037e08674c97ec0da1f4febca4e5259.ctex"]
 
 [params]
 
