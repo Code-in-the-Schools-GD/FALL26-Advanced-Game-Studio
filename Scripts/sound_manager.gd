@@ -11,7 +11,7 @@ var do_music = true
 ## DON'T USE FOR MUSIC
 func play_sfx(audio_path: String, loop: bool = false, volume_percent: float = 100.0, bus: String = "Master"):
 	var audio_player: AudioStreamPlayer = AudioStreamPlayer.new()
-	AudioManagement.add_child(audio_player)
+	add_child(audio_player)
 	audio_player.stream = load(audio_path)
 	audio_player.bus = bus
 	audio_player.volume_linear = volume_percent / 100
@@ -26,7 +26,7 @@ func play_sfx(audio_path: String, loop: bool = false, volume_percent: float = 10
 ## Takes in a bus and volume (in percent)
 func play_music(volume_percent: float = 100.0, bus: String = "Master"):
 	var audio_player: AudioStreamPlayer = AudioStreamPlayer.new()
-	AudioManagement.add_child(audio_player)
+	add_child(audio_player)
 	audio_player.stream = load(music_path)
 	audio_player.bus = bus
 	audio_player.volume_linear = volume_percent / 100

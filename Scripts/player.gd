@@ -64,7 +64,7 @@ func _physics_process(delta: float) -> void:
 		if dashing:
 			velocity.y = 0
 		velocity.x = direction * dash_speed if dashing else speed * direction
-		for i: AudioStreamPlayer in AudioManagement.get_children():
+		for i: AudioStreamPlayer in SoundManager.get_children():
 			i.get_stream()
 			if not str(i.get_stream()) == "res://Sounds/Player Run -- MP3.mp3":
 				break
