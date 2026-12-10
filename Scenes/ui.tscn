@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://donyn7a1isl8x" path="res://Scripts/ui.gd" id="1_jxero"]
 [ext_resource type="PackedScene" uid="uid://crm5absetnc2w" path="res://Scenes/pause_screen.tscn" id="2_qdvrb"]
+[ext_resource type="PackedScene" uid="uid://cg0ka64pi2rn7" path="res://Scenes/health_bar.tscn" id="3_nf4gj"]
 
 [node name="UI" type="CanvasLayer" unique_id=404640745]
 script = ExtResource("1_jxero")
@@ -27,3 +28,18 @@ color = Color(0, 0, 0, 1)
 
 [node name="PauseScreen" parent="." unique_id=1895977841 instance=ExtResource("2_qdvrb")]
 visible = false
+
+[node name="HUD" type="Control" parent="." unique_id=266320887]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="TextureProgressBar" parent="HUD" unique_id=960806602 instance=ExtResource("3_nf4gj")]
+layout_mode = 1
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 334.0
+offset_bottom = 292.0

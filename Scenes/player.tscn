@@ -153,7 +153,7 @@ attack_delay = 0.01
 area = NodePath("Area2D")
 attribution = NodePath("..")
 damage_source = SubResource("Resource_s0fvi")
-cooldown = 1.0
+cooldown = 0.5
 metadata/_custom_type_script = "uid://db4cl6r8sgm4u"
 
 [node name="Area2D" type="Area2D" parent="MeleeAttack" unique_id=209579212]
