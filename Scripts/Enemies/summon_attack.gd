@@ -27,3 +27,4 @@ func execute() -> void:
 		new_summon.can_move = true
 		new_summon.invulnerable = false
 	active = false
+	return
