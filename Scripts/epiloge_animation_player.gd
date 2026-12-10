@@ -23,6 +23,8 @@ const LINES_FILE := "res://lines.json"
 
 var lines: Array = []
 var line_index := 0 
+
+
 func _ready() -> void:
 	material_a = pass_a.material as ShaderMaterial
 	material_b = pass_b.material as ShaderMaterial
@@ -36,12 +38,15 @@ func _ready() -> void:
 	var file := FileAccess.open(LINES_FILE, FileAccess.READ)
 	lines = JSON.parse_string(file.get_as_text())
 	file.close()
+
+
 func set_line_parameters(material: ShaderMaterial, firstpoints: Array[Vector2], secondpoints: Array[Vector2], colors: Array[Color]) -> void:
 	material.set_shader_parameter("input_texture", current_texture)
 	material.set_shader_parameter("point_a",firstpoints)
 	material.set_shader_parameter("point_b", secondpoints)
 	material.set_shader_parameter("line_color", colors)
-	
+
+
 func _physics_process(delta: float) -> void:
 	time += delta
 	if time <= 25.0 or time >= 29.0:
