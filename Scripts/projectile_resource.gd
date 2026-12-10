@@ -52,6 +52,10 @@ func make_projectile() -> Projectile:
 		area_box.shape.size = area_collision_size
 		area.add_child(area_box)
 		proj.add_child(area)
+		
+		var fire_particles: GPUParticles2D = preload("res://Scenes/fire_particles.tscn").instantiate()
+		fire_particles.emitting = has_attribute("Fire")
+		proj.add_child(fire_particles)
 	else:
 		proj = load(scene_path).instantiate()
 	
@@ -71,6 +75,6 @@ func make_projectile() -> Projectile:
 ## If this projectile has an attribute with [param id]
 func has_attribute(id: String) -> bool:
 	for att in attributes:
-		if att.id == id:
+		if att.attribute_name == id:
 			return true
 	return false
