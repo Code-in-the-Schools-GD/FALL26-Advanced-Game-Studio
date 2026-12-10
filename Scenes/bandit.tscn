@@ -1,52 +1,68 @@
 [gd_scene format=3 uid="uid://xtu40kendnu"]
 
-[ext_resource type="Script" uid="uid://bllgsp0f4y4xc" path="res://Scripts/bandit.gd" id="1_avrwa"]
-[ext_resource type="Script" uid="uid://db4cl6r8sgm4u" path="res://Scripts/melee_attack.gd" id="2_540n8"]
-[ext_resource type="Texture2D" uid="uid://1d7eexj3bkmg" path="res://Sprites/icon.svg" id="3_540n8"]
-[ext_resource type="Script" uid="uid://ds2grfpwk4heb" path="res://Scripts/attack_damage_source.gd" id="3_dh25g"]
-[ext_resource type="Texture2D" uid="uid://0iuyxr166kfu" path="res://Resources/Textures/spotlight.tres" id="4_42lhu"]
-[ext_resource type="Script" uid="uid://cua7gqag1jeon" path="res://Scripts/spotlight.gd" id="5_1j6wn"]
+[ext_resource type="Texture2D" uid="uid://c34bl10u7yeqk" path="res://Sprites/ui.png" id="1_7c83o"]
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_1dvcg"]
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_rv0m1"]
 
-[sub_resource type="Resource" id="Resource_1j6wn"]
-script = ExtResource("3_dh25g")
-metadata/_custom_type_script = "uid://ds2grfpwk4heb"
+[sub_resource type="AtlasTexture" id="AtlasTexture_mxmcg"]
+atlas = SubResource("CompressedTexture2D_rv0m1")
+region = Rect2(426.7151, 301.36368, 320.25122, 307.5046)
 
-[sub_resource type="CircleShape2D" id="CircleShape2D_1dvcg"]
-radius = 20.0
+[sub_resource type="AtlasTexture" id="AtlasTexture_1fvjw"]
+atlas = ExtResource("1_7c83o")
+region = Rect2(780.8251, 314.24252, 284.81238, 292.4075)
 
-[node name="Bandit" type="CharacterBody2D" unique_id=50186996 node_paths=PackedStringArray("spotlight")]
-script = ExtResource("1_avrwa")
-spotlight = NodePath("SpotLight")
-metadata/_custom_type_script = "uid://rl0ojjsdvidr"
+[sub_resource type="AtlasTexture" id="AtlasTexture_jncj0"]
+atlas = ExtResource("1_7c83o")
+region = Rect2(17.527588, 318.04, 334.87286, 366.26443)
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1526520942]
-shape = SubResource("RectangleShape2D_1dvcg")
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_r76qk"]
+load_path = "res://.godot/imported/ui.png-fe523705db8d431a342eb0d6b184efc8.ctex"
 
-[node name="MeleeAttack" type="Node2D" parent="." unique_id=22799691 node_paths=PackedStringArray("area", "attribution")]
-script = ExtResource("2_540n8")
-area = NodePath("Area2D")
-attribution = NodePath("..")
-damage_source = SubResource("Resource_1j6wn")
-metadata/_custom_type_script = "uid://db4cl6r8sgm4u"
+[sub_resource type="AtlasTexture" id="AtlasTexture_q0xx3"]
+atlas = SubResource("CompressedTexture2D_r76qk")
+region = Rect2(568.1651, 6.6450195, 334.87286, 286.517)
 
-[node name="Area2D" type="Area2D" parent="MeleeAttack" unique_id=156420546]
-position = Vector2(30, 0)
-collision_layer = 0
-collision_mask = 4
+[node name="Control" type="Control" unique_id=1940795118]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="MeleeAttack/Area2D" unique_id=1483812732]
-shape = SubResource("CircleShape2D_1dvcg")
-debug_color = Color(0.9965336, 0, 0.1937086, 0.41960785)
+[node name="TextureRect" type="TextureRect" parent="." unique_id=898546656]
+layout_mode = 0
+offset_left = 80.0
+offset_top = 170.0
+offset_right = 426.4698
+offset_bottom = 494.0
+scale = Vector2(0.195, 0.195)
+texture = SubResource("AtlasTexture_mxmcg")
 
-[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1147080650]
-scale = Vector2(0.4, 0.4)
-texture = ExtResource("3_540n8")
-region_enabled = true
-region_rect = Rect2(40, 40, 50, 50)
+[node name="TextureRect2" type="TextureRect" parent="." unique_id=514329941]
+layout_mode = 0
+offset_left = 148.0
+offset_top = 94.0
+offset_right = 432.0
+offset_bottom = 386.0
+scale = Vector2(0.195, 0.195)
+texture = SubResource("AtlasTexture_1fvjw")
 
-[node name="SpotLight" type="PointLight2D" parent="." unique_id=1875871076]
-texture = ExtResource("4_42lhu")
-script = ExtResource("5_1j6wn")
-metadata/_custom_type_script = "uid://cua7gqag1jeon"
+[node name="TextureRect3" type="TextureRect" parent="." unique_id=181141542]
+layout_mode = 0
+offset_left = 213.0
+offset_top = 188.0
+offset_right = 547.0
+offset_bottom = 554.0
+scale = Vector2(0.195, 0.195)
+texture = SubResource("AtlasTexture_jncj0")
+
+[node name="TextureRect4" type="TextureRect" parent="." unique_id=275499367]
+layout_mode = 0
+offset_left = 257.0
+offset_top = 93.0
+offset_right = 591.0
+offset_bottom = 379.0
+scale = Vector2(0.195, 0.195)
+texture = SubResource("AtlasTexture_q0xx3")

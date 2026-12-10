@@ -16,9 +16,9 @@ func _physics_process(delta: float) -> void:
 	if time > 16.8 + 1.5 and not isripleyscott:
 		position = lerp(position, endpos, (time - 16.8 -1.5)/5.0 )
 		player.position.x = lerp(player.position.x, playerendposx, (time - 16.8 - 1.5)/5.0)
-	if time > 0.04 and isripleyscott and ripplecount < 40:
+	if time > 0.04 and isripleyscott and ripplecount < 90:
 		var instance = ripple.instantiate()
-		instance.global_position = Vector2(100+randf()*1720, randf()*300-200)
+		instance.position = Vector2(randf()*1720, randf()*800)
 		add_child(instance)
 		time = 0.0
 		ripplecount += 1
