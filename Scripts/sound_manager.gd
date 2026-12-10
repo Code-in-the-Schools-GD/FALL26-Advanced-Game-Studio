@@ -2,10 +2,12 @@ extends Node
 ## Manages functions and variables for sounds
 class_name SoundManagerScript
 
+
 ## Path to the audio that plays in [member play_music]
 var music_path = "res://Sounds/Beginning BG Music.mp3"
 ## Determines if [member play_music] keeps looping
 var do_music = true
+
 
 ## Plays a sound from a path using a specified bus and volume (in percent) [br]
 ## DON'T USE FOR MUSIC
@@ -17,9 +19,10 @@ func play_sfx(audio_path: String, loop: bool = false, volume_percent: float = 10
 	audio_player.volume_linear = volume_percent / 100
 	audio_player.play()
 	while audio_player.playing:
-		await get_tree().create_timer(0.1).timeout
+		await get_tree().process_frame
 	if loop:
 		play_sfx(audio_path, loop, volume_percent, bus)
+	audio_player.queue_free()
 
 
 ## Plays audio at [member music path] in a loop until [member do_music] is false [br]
