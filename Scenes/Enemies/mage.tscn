@@ -61,7 +61,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_hkxb3")
 }],
-"loop": 1,
+"loop": 0,
 "name": &"Die",
 "speed": 1.0
 }, {
@@ -120,8 +120,9 @@ shape = SubResource("RectangleShape2D_qd5lg")
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=887965449]
 scale = Vector2(0.15625, 0.15625)
 sprite_frames = SubResource("SpriteFrames_yv2td")
-animation = &"Cast"
-frame_progress = 0.11617895
+animation = &"Idle"
+autoplay = "Idle"
+frame_progress = 0.29484063
 
 [node name="RangedAttack" type="Node2D" parent="." unique_id=61215478 node_paths=PackedStringArray("attribution")]
 script = ExtResource("5_1vcvb")
