@@ -13,7 +13,7 @@ func _ready() -> void:
 
 ## Plays a sound from a path using a specified bus and volume (in percent) [br]
 ## DON'T USE FOR MUSIC
-func play_sfx(audio_path: String, loop: bool = false, volume_percent: float = 100.0, bus: String = "Master"):
+func play_sfx(audio_path: String, loop: bool = false, volume_percent: float = 100.0, bus: String = "SFX"):
 	var audio_player: AudioStreamPlayer = AudioStreamPlayer.new()
 	add_child(audio_player)
 	audio_player.stream = load(audio_path)
@@ -30,7 +30,7 @@ func play_sfx(audio_path: String, loop: bool = false, volume_percent: float = 10
 
 ## Plays audio at [member music path] in a loop until [member do_music] is false [br]
 ## Takes in a bus and volume (in percent)
-func play_music(volume_percent: float = 100.0, bus: String = "Master"):
+func play_music(volume_percent: float = 100.0, bus: String = "Music"):
 	var audio_player: AudioStreamPlayer = AudioStreamPlayer.new()
 	add_child(audio_player)
 	audio_player.stream = load(music_path)
