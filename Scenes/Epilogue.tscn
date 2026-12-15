@@ -189,3 +189,18 @@ scale = Vector2(110, 1)
 shape = SubResource("RectangleShape2D_uq3xw")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=2100396214]
+
+[node name="StaticBody2D2" type="StaticBody2D" parent="." unique_id=163464751]
+rotation = 1.5707964
+scale = Vector2(1, 1e-05)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D2" unique_id=422404320]
+position = Vector2(0, 270)
+shape = SubResource("RectangleShape2D_uq3xw")
+
+[node name="StaticBody2D3" type="StaticBody2D" parent="." unique_id=615203974]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D3" unique_id=1116197057]
+position = Vector2(0, 270)
+scale = Vector2(110, 1)
+shape = SubResource("RectangleShape2D_uq3xw")
