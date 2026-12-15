@@ -154,6 +154,7 @@ func die(damage_source: DamageSource = null) -> void:
 	await $AnimatedSprite2D.animation_finished
 	await get_tree().create_timer(1).timeout
 	await ui.fade()
+	get_tree().paused = false
 	get_tree().reload_current_scene.call_deferred()
 
 
