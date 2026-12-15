@@ -28,6 +28,15 @@ func _ready() -> void:
 			await get_tree().process_frame
 		obj.associated_node.hide()
 	
+	finish()
+
+
+func _input(event: InputEvent) -> void:
+	if event is InputEventMouseButton:
+		finish()
+
+
+func finish() -> void:
 	get_tree().change_scene_to_file("res://Scenes/main_menu.tscn")
 
 

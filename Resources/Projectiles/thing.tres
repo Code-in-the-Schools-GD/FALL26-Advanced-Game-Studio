@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="ProjectileResource" format=3 uid="uid://cqy71twtd74cj"]
+
+[ext_resource type="Script" uid="uid://y1ombpn5v45t" path="res://Scripts/projectile_attribute.gd" id="1_kigje"]
+[ext_resource type="Resource" uid="uid://nwt2m0wg3l8d" path="res://Resources/ProjectileAttributes/fire.tres" id="2_v8fsd"]
+[ext_resource type="Script" uid="uid://b0rbywig73kjc" path="res://Scripts/projectile_resource.gd" id="2_v60jd"]
+[ext_resource type="Texture2D" uid="uid://bhy5xbdp58mmw" path="res://Sprites/base_arrow.png" id="3_kigje"]
+
+[resource]
+script = ExtResource("2_v60jd")
+proj_name = "Thing"
+attributes = Array[ExtResource("1_kigje")]([ExtResource("2_v8fsd")])
+texture = ExtResource("3_kigje")
+damage = 5
+metadata/_custom_type_script = "uid://b0rbywig73kjc"

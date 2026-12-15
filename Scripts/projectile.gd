@@ -18,6 +18,10 @@ func _ready() -> void:
 
 
 func _physics_process(delta: float) -> void:
+	
+	if !velocity.is_finite():
+		velocity = Vector2.ZERO
+	
 	if in_air:
 		if resource.experiences_gravity:
 			velocity += get_gravity() * delta * 0.6

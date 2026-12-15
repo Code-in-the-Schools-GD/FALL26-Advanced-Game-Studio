@@ -1,6 +1,8 @@
 extends TextureProgressBar
 
-@onready var player:CharacterBody2D = $"../../Player"
+
+@onready var player: CharacterBody2D = $"../../.."
+
 
 func ready() -> void:
 	min_value = 0
