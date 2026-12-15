@@ -9,3 +9,14 @@ func fade(out: bool = true, completion_frames: int = 60):
 		await Globals.get_tree().process_frame
 	
 	$Control/ColorRect.self_modulate.a = 1.0 if out else 0.0
+
+
+func _process(_delta: float) -> void:
+	if get_player().arena == null:
+		$HUD/WaveNum.text = ""
+	else:
+		$HUD/WaveNum.text = "Wave " + str(get_player().arena.current_wave + 1)
+
+
+func get_player() -> Player:
+	return get_parent()

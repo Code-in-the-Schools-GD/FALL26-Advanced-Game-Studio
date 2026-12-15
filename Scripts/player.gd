@@ -136,10 +136,10 @@ func decide_animation(dir: float) -> void:
 @warning_ignore("unused_parameter")
 ## Does the melee attack
 func attack(melee_attack_damage: int, damage_source: DamageSource = null, take_offense := false) -> void:
-	$MeleeAttack.execute()
-	SoundManager.play_sfx("res://Sounds/NEW Hit -- MP3.mp3")
 	if not $MeleeAttack.active:
 		$AnimatedSprite2D.play("fight")
+		$MeleeAttack.execute()
+		SoundManager.play_sfx("res://Sounds/NEW Hit -- MP3.mp3")
 
 
 
@@ -154,6 +154,7 @@ func die(damage_source: DamageSource = null) -> void:
 	await $AnimatedSprite2D.animation_finished
 	await get_tree().create_timer(1).timeout
 	await ui.fade()
+	get_tree().paused = false
 	get_tree().reload_current_scene.call_deferred()
 
 

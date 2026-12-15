@@ -36,7 +36,6 @@ func _physics_process(_delta: float) -> void:
 func take_damage(damage: int, source: DamageSource = null, _take_offense: bool = true) -> void:
 	if not invulnerable:
 		health -= damage
-		print(damage,"taken",health,"Remaining")
 		invulnerable = true
 		await get_tree().create_timer(on_hit_iframe_time).timeout
 		invulnerable = false
