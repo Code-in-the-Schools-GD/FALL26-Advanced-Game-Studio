@@ -160,17 +160,15 @@ metadata/_custom_type_script = "uid://db4cl6r8sgm4u"
 collision_layer = 0
 collision_mask = 4
 
+[node name="Sprite2D" type="Sprite2D" parent="MeleeAttack/Area2D" unique_id=2049305460]
+position = Vector2(39.000004, 0)
+scale = Vector2(0.60937506, 0.109375)
+texture = ExtResource("2_6t5aa")
+
 [node name="CollisionShape2D" type="CollisionShape2D" parent="MeleeAttack/Area2D" unique_id=2130856144]
 position = Vector2(21.5, 0.5)
 shape = SubResource("RectangleShape2D_fkybt")
 debug_color = Color(0.9993934, 0, 0.12844995, 0.41960785)
-
-[node name="Area2D" type="Area2D" parent="." unique_id=557335493]
-
-[node name="Sprite2D" type="Sprite2D" parent="Area2D" unique_id=2049305460]
-position = Vector2(56.000004, -1)
-scale = Vector2(0.60937506, 0.109375)
-texture = ExtResource("2_6t5aa")
 
 [node name="RayCast2D" type="RayCast2D" parent="." unique_id=686022827]
 position = Vector2(-1, 3)
