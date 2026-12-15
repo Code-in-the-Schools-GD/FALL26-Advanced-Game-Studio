@@ -62,7 +62,7 @@ dash_cooldown = 0.5
 on_hit_iframe_time = 0.0
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1597785152 groups=["Camera"]]
-position = Vector2(262, -749)
+position = Vector2(288, 806)
 script = ExtResource("5_jiqjm")
 
 [node name="Node2D" type="Node2D" parent="." unique_id=1754592469]

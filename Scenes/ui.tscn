@@ -14,6 +14,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+mouse_filter = 2
 
 [node name="ColorRect" type="ColorRect" parent="Control" unique_id=1675903837]
 self_modulate = Color(1, 1, 1, 0)
@@ -24,10 +25,12 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+mouse_filter = 2
 color = Color(0, 0, 0, 1)
 
 [node name="PauseScreen" parent="." unique_id=1895977841 instance=ExtResource("2_qdvrb")]
 visible = false
+mouse_filter = 2
 
 [node name="HUD" type="Control" parent="." unique_id=266320887]
 layout_mode = 3
@@ -36,6 +39,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+mouse_filter = 2
 
 [node name="TextureProgressBar" parent="HUD" unique_id=960806602 instance=ExtResource("3_nf4gj")]
 layout_mode = 1
