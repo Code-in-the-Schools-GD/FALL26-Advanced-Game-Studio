@@ -41,6 +41,9 @@ window/stretch/aspect="expand"
 
 Player=""
 Camera=""
+Music=""
+SFX=""
+Summon=""
 
 [input]
 

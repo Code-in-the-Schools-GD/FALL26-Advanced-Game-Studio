@@ -21,6 +21,7 @@ func execute() -> void:
 	try_shooting(get_arrow_dir())
 	await get_tree().create_timer(cooldown).timeout
 	active = false
+	return
 
 
 func try_shooting(in_direction: Vector2) -> void:

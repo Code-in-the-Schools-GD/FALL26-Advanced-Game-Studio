@@ -1,6 +1,14 @@
 extends Enemy
 
+enum State {
+	CASTING,
+	DYING,
+	IDLE,
+	WALKING
+}
+
 var can_fire = true
+var current_state: State = State.IDLE
 
 @export var cooldown: float = 1.5
 
@@ -19,15 +27,18 @@ func _physics_process(delta: float) -> void:
 		dir.x = -1 if current_agro.position < global_position else 1
 		#print(global_position.distance_to(current_agro.position))
 		if global_position.distance_to(current_agro.position) > 450:
+			current_state = State.WALKING
 			$RangedAttack.active = false
 			velocity.x = dir.x * 130
 		elif global_position.distance_to(current_agro.position) < 300:
+			current_state = State.WALKING
 			$RangedAttack.active = false
 			velocity.x = -dir.x * 130
 		elif can_fire:
+			current_state = State.CASTING
 			fire_cooldown()
-			$RangedAttack.execute()
-			
+			await $RangedAttack.execute()
+			current_state = State.IDLE
 
 
 func fire_cooldown():

@@ -19,8 +19,8 @@ func execute() -> void:
 		await get_tree().create_timer(attack_time).timeout
 		var new_summon: Enemy = summon.instantiate()
 		new_summon.invulnerable = true
-		get_parent().add_child(new_summon)
-		new_summon.top_level = true
+		get_tree().current_scene.add_child(new_summon)
+		new_summon.add_to_group("Summon")
 		new_summon.position = get_parent().position
 		new_summon.can_move = false
 		await get_tree().create_timer(cooldown).timeout

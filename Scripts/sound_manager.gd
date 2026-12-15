@@ -8,6 +8,8 @@ var music_path = "res://Sounds/Beginning BG Music.mp3"
 ## Determines if [member play_music] keeps looping
 var do_music = true
 
+func _ready() -> void:
+	process_mode = Node.PROCESS_MODE_ALWAYS
 
 ## Plays a sound from a path using a specified bus and volume (in percent) [br]
 ## DON'T USE FOR MUSIC
@@ -15,10 +17,11 @@ func play_sfx(audio_path: String, loop: bool = false, volume_percent: float = 10
 	var audio_player: AudioStreamPlayer = AudioStreamPlayer.new()
 	add_child(audio_player)
 	audio_player.stream = load(audio_path)
+	audio_player.add_to_group("SFX")
 	audio_player.bus = bus
 	audio_player.volume_linear = volume_percent / 100
 	audio_player.play()
-	while audio_player.playing:
+	while audio_player.stream.get_length() >= audio_player.get_playback_position() + AudioServer.get_time_since_last_mix():
 		await get_tree().process_frame
 	if loop:
 		play_sfx(audio_path, loop, volume_percent, bus)
@@ -31,6 +34,7 @@ func play_music(volume_percent: float = 100.0, bus: String = "Master"):
 	var audio_player: AudioStreamPlayer = AudioStreamPlayer.new()
 	add_child(audio_player)
 	audio_player.stream = load(music_path)
+	audio_player.add_to_group("Music")
 	audio_player.bus = bus
 	audio_player.volume_linear = volume_percent / 100
 	audio_player.play()

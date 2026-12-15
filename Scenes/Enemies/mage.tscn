@@ -3,22 +3,89 @@
 [ext_resource type="Script" uid="uid://bt3bce0ydpytu" path="res://Scripts/Enemies/mage.gd" id="1_x1pj8"]
 [ext_resource type="Texture2D" uid="uid://0iuyxr166kfu" path="res://Resources/Textures/spotlight.tres" id="2_q0ue2"]
 [ext_resource type="Script" uid="uid://cua7gqag1jeon" path="res://Scripts/spotlight.gd" id="3_7h8o3"]
-[ext_resource type="Texture2D" uid="uid://1d7eexj3bkmg" path="res://Sprites/icon.svg" id="4_cg0id"]
+[ext_resource type="Texture2D" uid="uid://cofbat3o0wldk" path="res://Sprites/Mindflayer.png" id="4_7h8o3"]
 [ext_resource type="Script" uid="uid://e8bf18h3y0co" path="res://Scripts/ranged_attack.gd" id="5_1vcvb"]
 [ext_resource type="Script" uid="uid://y1ombpn5v45t" path="res://Scripts/projectile_attribute.gd" id="6_7h8o3"]
 [ext_resource type="Script" uid="uid://b0rbywig73kjc" path="res://Scripts/projectile_resource.gd" id="7_cg0id"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_qd5lg"]
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_cg0id"]
+atlas = ExtResource("4_7h8o3")
+region = Rect2(340, 0, 148, 150)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1vcvb"]
+atlas = ExtResource("4_7h8o3")
+region = Rect2(171, 0, 148, 150)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hkxb3"]
+atlas = ExtResource("4_7h8o3")
+region = Rect2(2, 0, 148, 150)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8meqk"]
+atlas = ExtResource("4_7h8o3")
+region = Rect2(2, 340, 148, 150)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7h8o3"]
+atlas = ExtResource("4_7h8o3")
+region = Rect2(2, 170, 148, 150)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_e1e4v"]
+atlas = ExtResource("4_7h8o3")
+region = Rect2(171, 170, 148, 150)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ntt1s"]
+atlas = ExtResource("4_7h8o3")
+region = Rect2(340, 170, 148, 150)
+
 [sub_resource type="SpriteFrames" id="SpriteFrames_yv2td"]
 animations = [{
 "frames": [{
 "duration": 1.0,
-"texture": ExtResource("4_cg0id")
+"texture": SubResource("AtlasTexture_cg0id")
 }],
 "loop": 1,
-"name": &"default",
+"name": &"Cast",
 "speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1vcvb")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hkxb3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hkxb3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hkxb3")
+}],
+"loop": 1,
+"name": &"Die",
+"speed": 1.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8meqk")
+}],
+"loop": 1,
+"name": &"Idle",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7h8o3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_e1e4v")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ntt1s")
+}],
+"loop": 1,
+"name": &"Walk",
+"speed": 2.0
 }]
 
 [sub_resource type="CompressedTexture2D" id="CompressedTexture2D_7h8o3"]
@@ -53,6 +120,8 @@ shape = SubResource("RectangleShape2D_qd5lg")
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=887965449]
 scale = Vector2(0.15625, 0.15625)
 sprite_frames = SubResource("SpriteFrames_yv2td")
+animation = &"Cast"
+frame_progress = 0.11617895
 
 [node name="RangedAttack" type="Node2D" parent="." unique_id=61215478 node_paths=PackedStringArray("attribution")]
 script = ExtResource("5_1vcvb")

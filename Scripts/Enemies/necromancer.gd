@@ -15,7 +15,7 @@ func _ready() -> void:
 
 func _physics_process(delta: float) -> void:
 	super(delta)
-	current_skeletons = get_children().filter(func e(a): return a is Enemy).size()
+	current_skeletons = get_tree().get_nodes_in_group("Summon").size()
 	
 	get_agro()
 	

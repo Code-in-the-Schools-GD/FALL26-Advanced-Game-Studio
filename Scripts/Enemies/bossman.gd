@@ -2,7 +2,7 @@ extends Enemy
 class_name YellowKing
 
 ## Enum of the Boss's states
-enum States {
+enum State {
 	IDLE,
 	SUMMONING,
 	MELEE_ATTACK,
@@ -19,8 +19,8 @@ const MAX_SUMMONS: int = 3
 ## The number of summons the enemy currently has spawned, cannot excede [member MAX_SUMMONS] or [member TRUE_MAX_SUMMONS]
 var current_summons: int = 0
 
-## The current state of the boss, uses [member States]
-var state: States = States.IDLE
+## The current current_state of the boss, uses [member State]
+var current_state: State = State.IDLE
 
 ## Can the boss fire a projectile?
 var can_fire: bool = true
@@ -61,7 +61,7 @@ func _ready() -> void:
 
 func _physics_process(delta: float) -> void:
 	super(delta)
-	current_summons = get_children().filter(func e(a): return a is Enemy).size()
+	current_summons = get_tree().get_nodes_in_group("Summon").size()
 	
 	get_agro()
 	if current_agro != null:
@@ -69,20 +69,22 @@ func _physics_process(delta: float) -> void:
 		dir.x = -1 if current_agro.position < global_position else 1
 		if can_swap:
 			swap()
-		if state != States.IDLE:
+		if current_state != State.IDLE:
 			transform.x = Vector2(3,0) if dir.x <= 0 else Vector2(-3,0)
-		match state:
-			States.MELEE_ATTACK when not $SummonAttack.active:
-				animated_sprite_2d.play("melee")
+		match current_state:
+			State.MELEE_ATTACK when not $SummonAttack.active:
 				if global_position.distance_to(current_agro.position) < 100:
 					if not $MeleeAttack.active and can_melee:
+						animated_sprite_2d.play("melee")
 						_melee_cooldown()
 						await get_tree().create_timer(melee_attack_delay).timeout
 						$MeleeAttack.execute()
 						SoundManager.play_sfx("res://Sounds/Sword Impact Sound.mp3", false, 55)
+						animated_sprite_2d.play("idle")
 				elif not $MeleeAttack.active and can_move:
+					animated_sprite_2d.play("walk")
 					velocity.x = dir.x * 130
-			States.RANGED_ATTACK when not $SummonAttack.active:
+			State.RANGED_ATTACK when not $SummonAttack.active:
 				animated_sprite_2d.play("dead")
 				if global_position.distance_to(current_agro.position) > 450:
 					$RangedAttack.active = false
@@ -93,7 +95,7 @@ func _physics_process(delta: float) -> void:
 				elif can_fire:
 					_fire_cooldown()
 					$RangedAttack.execute()
-			States.SUMMONING:
+			State.SUMMONING:
 				if global_position.distance_to(current_agro.position) < 300:
 					animated_sprite_2d.play("walk")
 					$SummonAttack.active = false
@@ -118,7 +120,7 @@ func _physics_process(delta: float) -> void:
 				else :
 					swap()
 	else:
-		state = States.IDLE
+		current_state = State.IDLE
 
 func _fire_cooldown():
 	can_fire = false
@@ -138,19 +140,19 @@ func _summon_cooldown():
 		await get_tree().create_timer(summoning_cooldown).timeout
 	can_summon = true
 
-## Changes the enemy's state to a random one
+## Changes the enemy's current_state to a random one
 func swap():
 	can_swap = false
 	var rand = randi_range(1,4)
 	match rand:
 		1:
-			state = States.MELEE_ATTACK
+			current_state = State.MELEE_ATTACK
 		2:
-			state = States.RANGED_ATTACK
+			current_state = State.RANGED_ATTACK
 		3 when can_summon:
-			state = States.SUMMONING
+			current_state = State.SUMMONING
 		4:
-			state = States.IDLE
+			current_state = State.IDLE
 		_:
 			swap()
 			return

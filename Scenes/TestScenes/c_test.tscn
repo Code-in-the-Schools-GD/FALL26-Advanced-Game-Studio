@@ -48,7 +48,9 @@ visible = false
 position = Vector2(-448, -11)
 
 [node name="Bossman" parent="." unique_id=1975834421 instance=ExtResource("6_mclml")]
+visible = false
 position = Vector2(-557, 50)
 
 [node name="Mage" parent="." unique_id=387416225 instance=ExtResource("9_s16gs")]
-visible = false
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1262880066]
