@@ -20,5 +20,5 @@ offset_right = -1920.0
 offset_bottom = -1080.0
 grow_horizontal = 2
 grow_vertical = 2
-scale = Vector2(0.25, 0.25)
+scale = Vector2(0.75, 0.75)
 script = ExtResource("1_6kwgi")
