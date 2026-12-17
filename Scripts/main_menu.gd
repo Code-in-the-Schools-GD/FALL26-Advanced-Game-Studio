@@ -7,9 +7,8 @@ func start() -> void:
 
 
 func credits() -> void:
-	pass
+	get_tree().change_scene_to_file("res://Scenes/Credits.tscn")
 
 
 func settings() -> void:
-	pass
-
+	get_tree().change_scene_to_file("res://Scenes/Settings.tscn")
