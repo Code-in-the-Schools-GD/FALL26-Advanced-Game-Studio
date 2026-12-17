@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://bgkt1n2xa6tiq"]
+
+[ext_resource type="Script" uid="uid://c817o724q8umx" path="res://Scenes/credits.gd" id="1_xbebw"]
+[ext_resource type="Texture2D" uid="uid://2ldir35p0g2f" path="res://Sprites/ButtonConcept.png" id="2_7xmno"]
+
+[node name="Credits" type="Control" unique_id=356249481]
+layout_mode = 3
+anchors_preset = 0
+script = ExtResource("1_xbebw")
+
+[node name="BackButton" type="Button" parent="." unique_id=1227362052]
+custom_minimum_size = Vector2(150, 0)
+layout_mode = 0
+theme_override_colors/font_color = Color(0.17547771, 0.9999997, 0.94513685, 1)
+theme_override_colors/icon_normal_color = Color(1, 1, 1, 0.63529414)
+theme_override_font_sizes/font_size = 48
+text = "Back"
+icon = ExtResource("2_7xmno")
+icon_alignment = 1
+
+[connection signal="button_down" from="BackButton" to="BackButton" method="_on_button_down"]
+[connection signal="pressed" from="BackButton" to="." method="credits"]
