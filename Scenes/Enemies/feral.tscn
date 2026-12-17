@@ -18,6 +18,26 @@ size = Vector2(27, 20)
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_yv2td"]
 animations = [{
+"frames": [],
+"loop": 1,
+"name": &"Die",
+"speed": 5.0
+}, {
+"frames": [],
+"loop": 1,
+"name": &"Idle",
+"speed": 5.0
+}, {
+"frames": [],
+"loop": 1,
+"name": &"Lunge",
+"speed": 5.0
+}, {
+"frames": [],
+"loop": 1,
+"name": &"Walk",
+"speed": 5.0
+}, {
 "frames": [{
 "duration": 1.0,
 "texture": ExtResource("6_m8ai2")
@@ -33,6 +53,7 @@ script = ExtResource("1_bvhir")
 lunge_cooldown = 5
 agro_dist = 600.0
 max_agro_dist = 825.0
+max_health = 20
 spotlight = NodePath("SpotLight")
 
 [node name="SpotLight" type="PointLight2D" parent="." unique_id=1823962364]
@@ -64,3 +85,4 @@ debug_color = Color(0.9965336, 0, 0.1937086, 0.41960785)
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=887965449]
 scale = Vector2(0.15625, 0.15625)
 sprite_frames = SubResource("SpriteFrames_yv2td")
+autoplay = "default"

@@ -7,6 +7,7 @@ class_name RangedAttack extends Attack
 @export var max_pullback: float = 4.0
 
 var pullback: float
+var can_shoot: bool = true
 
 
 func execute() -> void:
@@ -25,6 +26,10 @@ func execute() -> void:
 
 
 func try_shooting(in_direction: Vector2) -> void:
+	if !can_shoot:
+		await get_tree().create_timer(cooldown).timeout
+		active = false
+		return
 	var proj := get_currently_selected().make_projectile()
 	proj.position = get_parent().global_position
 	proj.velocity = in_direction * 1000 * get_strength()

@@ -1,9 +1,19 @@
 extends Enemy
 
+enum State {
+	DYING,
+	IDLE,
+	LUNGING,
+	WALKING
+}
+
+@onready var animated_sprite_2d: AnimatedSprite2D = $AnimatedSprite2D
+
 @export var lunge_cooldown: int = 3
 
 
 var can_jump: bool = true
+var current_state = State.IDLE
 
 func _ready() -> void:
 	super()
@@ -52,3 +62,17 @@ func jump_cooldown():
 	can_jump = false
 	await get_tree().create_timer(lunge_cooldown).timeout
 	can_jump = true
+
+
+func do_animations():
+	match current_state:
+		State.IDLE:
+			animated_sprite_2d.play("Idle")
+		State.LUNGING:
+			animated_sprite_2d.play("Lunge")
+		State.DYING:
+			animated_sprite_2d.play("Die")
+			await animated_sprite_2d.animation_finished
+		State.WALKING:
+			animated_sprite_2d.play("Walk")
+	return

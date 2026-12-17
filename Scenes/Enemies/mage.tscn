@@ -5,8 +5,7 @@
 [ext_resource type="Script" uid="uid://cua7gqag1jeon" path="res://Scripts/spotlight.gd" id="3_7h8o3"]
 [ext_resource type="Texture2D" uid="uid://cofbat3o0wldk" path="res://Sprites/Mindflayer.png" id="4_7h8o3"]
 [ext_resource type="Script" uid="uid://e8bf18h3y0co" path="res://Scripts/ranged_attack.gd" id="5_1vcvb"]
-[ext_resource type="Script" uid="uid://y1ombpn5v45t" path="res://Scripts/projectile_attribute.gd" id="6_7h8o3"]
-[ext_resource type="Script" uid="uid://b0rbywig73kjc" path="res://Scripts/projectile_resource.gd" id="7_cg0id"]
+[ext_resource type="Resource" uid="uid://cei23b2v5ayfj" path="res://Resources/Projectiles/fireball.tres" id="6_q0ue2"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_qd5lg"]
 
@@ -88,24 +87,13 @@ animations = [{
 "speed": 2.0
 }]
 
-[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_7h8o3"]
-load_path = "res://.godot/imported/star_2.png-292f1e217b3331e875385084fb2bb184.ctex"
-
-[sub_resource type="Resource" id="Resource_1vcvb"]
-script = ExtResource("7_cg0id")
-proj_name = "Fireball"
-experiences_gravity = false
-texture = SubResource("CompressedTexture2D_7h8o3")
-damage = 5
-collision_size = Vector2(15, 15)
-area_collision_size = Vector2(15, 15)
-metadata/_custom_type_script = "uid://b0rbywig73kjc"
-
 [node name="Mage" type="CharacterBody2D" unique_id=1975834421 node_paths=PackedStringArray("spotlight")]
 scale = Vector2(3, 3)
 script = ExtResource("1_x1pj8")
 agro_dist = 600.0
 max_agro_dist = 825.0
+max_health = 30
+health = 30
 spotlight = NodePath("SpotLight")
 
 [node name="SpotLight" type="PointLight2D" parent="." unique_id=1823962364]
@@ -120,12 +108,12 @@ shape = SubResource("RectangleShape2D_qd5lg")
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=887965449]
 scale = Vector2(0.15625, 0.15625)
 sprite_frames = SubResource("SpriteFrames_yv2td")
-animation = &"Idle"
+animation = &"Walk"
 autoplay = "Idle"
-frame_progress = 0.29484063
 
 [node name="RangedAttack" type="Node2D" parent="." unique_id=61215478 node_paths=PackedStringArray("attribution")]
+scale = Vector2(0.98113275, 1)
 script = ExtResource("5_1vcvb")
-projectile = SubResource("Resource_1vcvb")
+projectile = ExtResource("6_q0ue2")
 attribution = NodePath("..")
 metadata/_custom_type_script = "uid://e8bf18h3y0co"

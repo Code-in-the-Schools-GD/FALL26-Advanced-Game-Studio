@@ -231,8 +231,8 @@ scale = Vector2(3, 3)
 script = ExtResource("1_eknrn")
 agro_dist = 700.0
 max_agro_dist = 900.0
-max_health = 3200
-health = 3200
+max_health = 320
+health = 320
 spotlight = NodePath("SpotLight")
 
 [node name="SpotLight" type="PointLight2D" parent="." unique_id=1823962364 node_paths=PackedStringArray("target")]

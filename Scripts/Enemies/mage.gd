@@ -8,6 +8,7 @@ enum State {
 }
 
 @onready var animated_sprite_2d: AnimatedSprite2D = $AnimatedSprite2D
+@onready var default_pullback: float = $RangedAttack.max_pullback
 
 var can_fire = true
 var current_state: State = State.IDLE
@@ -28,14 +29,13 @@ func _physics_process(delta: float) -> void:
 	super(delta)
 	
 	get_agro()
-	
-	if current_state == State.DYING:
+	await do_animations()
+	if current_state == State.DYING or current_state == State.CASTING:
 		return
 	
 	if current_agro != null and current_state:
 		var dir: Vector2
 		dir.x = -1 if current_agro.position < global_position else 1
-		#print(global_position.distance_to(current_agro.position))
 		if global_position.distance_to(current_agro.position) > 450:
 			current_state = State.WALKING
 			$RangedAttack.active = false
@@ -47,11 +47,11 @@ func _physics_process(delta: float) -> void:
 		elif can_fire:
 			current_state = State.CASTING
 			fire_cooldown()
+			#await get_tree().create_timer(0.2).timeout
 			await $RangedAttack.execute()
 			current_state = State.IDLE
 	else:
 		current_state = State.IDLE
-	await do_animations()
 
 
 func fire_cooldown():
@@ -66,10 +66,14 @@ func do_animations():
 		State.IDLE:
 			animated_sprite_2d.play("Idle")
 		State.CASTING:
+			$RangedAttack.can_shoot = true
 			animated_sprite_2d.play("Cast")
 		State.DYING:
 			animated_sprite_2d.play("Die")
+			can_fire = false
+			$RangedAttack.can_shoot = false
 			await animated_sprite_2d.animation_finished
 		State.WALKING:
 			animated_sprite_2d.play("Walk")
+			$RangedAttack.can_shoot = false
 	return

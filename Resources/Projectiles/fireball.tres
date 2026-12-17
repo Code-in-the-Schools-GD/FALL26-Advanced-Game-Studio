@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="ProjectileResource" format=3 uid="uid://cei23b2v5ayfj"]
+
+[ext_resource type="Script" uid="uid://y1ombpn5v45t" path="res://Scripts/projectile_attribute.gd" id="1_0o70k"]
+[ext_resource type="Script" uid="uid://b0rbywig73kjc" path="res://Scripts/projectile_resource.gd" id="2_0p4rc"]
+
+[resource]
+script = ExtResource("2_0p4rc")
+proj_name = "Fireball"
+experiences_gravity = false
+scene_path = "uid://dp7lkd8wwxj8m"
+damage = 5
+metadata/_custom_type_script = "uid://b0rbywig73kjc"

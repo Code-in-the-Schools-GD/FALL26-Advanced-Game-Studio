@@ -6,7 +6,7 @@ var is_dead: bool = false
 @export var health: int = 10
 ## Makes the Player [b]Title Card
 @export var invulnerable: bool = false
-@export var attack_damage: int = 100 #pretty big number acording to luke
+@export var attack_damage: int = 10 #Changed to 10 because ._.
 @export var mass: float = 50.0
 @export var experiences_gravity: bool = true
 @export var on_hit_iframe_time: float = 0.0
