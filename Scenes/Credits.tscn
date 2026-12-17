@@ -1,0 +1,46 @@
+[gd_scene format=3 uid="uid://bgkt1n2xa6tiq"]
+
+[ext_resource type="Texture2D" uid="uid://bh87slfjsqnnn" path="res://Sprites/CreditsBG.png" id="1_i8h6y"]
+
+[sub_resource type="FontVariation" id="FontVariation_mxmcg"]
+
+[node name="Credits" type="Node2D" unique_id=1587697480]
+
+[node name="CreditsBg" type="Sprite2D" parent="." unique_id=1286985528]
+position = Vector2(961, 539)
+texture = ExtResource("1_i8h6y")
+
+[node name="Label" type="Label" parent="." unique_id=1949390515]
+offset_left = 819.0
+offset_top = 56.0
+offset_right = 1118.0
+offset_bottom = 159.0
+theme_override_colors/font_color = Color(0, 0, 0.5019608, 0)
+theme_override_colors/font_shadow_color = Color(0, 0.03137255, 0.5019608, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0.5019608, 1)
+theme_override_fonts/font = SubResource("FontVariation_mxmcg")
+theme_override_font_sizes/font_size = 75
+text = "CREDITS"
+
+[node name="Label2" type="Label" parent="." unique_id=501852588]
+offset_left = 125.0
+offset_top = 187.0
+offset_right = 1769.0
+offset_bottom = 910.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_shadow_color = Color(0.18039216, 0.3529412, 0.53333336, 1)
+theme_override_colors/font_outline_color = Color(0.18039216, 0.3529412, 0.53333336, 1)
+theme_override_font_sizes/font_size = 45
+text = "Production Team: Anne Evans
+
+Programing Team: InterestedSC2, Tiger, Terry Leverett
+
+Art Team: Kat Hausauer, Charlie Evans
+
+Level Design Team: Graham Gayler, fireflioes887, Funnyflame, Gabe Higgins
+
+UI/UX Design Team: Victory Inc., Cammie-Chan, EA
+
+Sound Design Team: EA"
+horizontal_alignment = 1
+vertical_alignment = 1
