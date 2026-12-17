@@ -1,5 +1,5 @@
 78098b89c88a74ebe8c20117b8754620
-::res://::1797547491
+::res://::1797547985
 export_presets.cfg::TextFile::-1::1797372335::0::1::::<><><>0<>0<><>::
 index.apple-touch-icon.png::CompressedTexture2D::6925628574307522428::1797372335::1795559229::1::::<><><>0<>0<>8b3764516ce0a4b002fa7733f9d3ba35<>res://.godot/imported/index.apple-touch-icon.png-8085a11cc297d91deb55511843765958.ctex::
 index.icon.png::CompressedTexture2D::1050505455065036280::1797372335::1795559229::1::::<><><>0<>0<>49c185e9b7badfa8620bfb35f2afc681<>res://.godot/imported/index.icon.png-5665fad188e88d1e882500a4376bfe02.ctex::
@@ -10,10 +10,10 @@ README.md::TextFile::-1::1795559155::0::1::::<><><>0<>0<><>::
 ::res://Debug/::1797371533
 resource.tres::Resource/DebugSave::3038760780537808853::1797371533::0::1::::<><><>0<>0<><>::uid://mjngbghlkbbn::::res://Scripts/debug_save.gd
 ::res://Exports/::1797543577
-::res://Resources/::1797547366
-default_bus_layout.tres::AudioBusLayout::7342285058214575403::1797547366::0::1::::<><><>0<>0<><>::
-::res://Resources/Particles/::1797544099
-fire.tres::ParticleProcessMaterial::550418159248828098::1797544099::0::1::::<><><>0<>0<><>::
+::res://Resources/::1797547492
+default_bus_layout.tres::AudioBusLayout::7342285058214575403::1797547492::0::1::::<><><>0<>0<><>::
+::res://Resources/Particles/::1797547566
+fire.tres::ParticleProcessMaterial::550418159248828098::1797547566::0::1::::<><><>0<>0<><>::
 poison.tres::ParticleProcessMaterial::728607823784175583::1797543578::0::1::::<><><>0<>0<><>::
 ::res://Resources/ProjectileAttributes/::1797543578
 fire.tres::Resource/ProjectileAttribute::959073787090754897::1797543578::0::1::::<><><>0<>0<><>::uid://y1ombpn5v45t::::res://Scripts/projectile_attribute.gd
@@ -21,28 +21,26 @@ fire.tres::Resource/ProjectileAttribute::959073787090754897::1797543578::0::1:::
 fireball.tres::Resource/ProjectileResource::5071801220232172755::1797547366::0::1::::<><><>0<>0<><>::uid://y1ombpn5v45t::::res://Scripts/projectile_attribute.gd<>uid://b0rbywig73kjc::::res://Scripts/projectile_resource.gd
 flop.tres::Resource/ProjectileResource::97593322866184694::1797543578::0::1::::<><><>0<>0<><>::uid://y1ombpn5v45t::::res://Scripts/projectile_attribute.gd<>uid://b0rbywig73kjc::::res://Scripts/projectile_resource.gd<>uid://8osxpp3bow2m::::res://Sprites/arrow.png
 thing.tres::Resource/ProjectileResource::5947398338900132305::1797543578::0::1::::<><><>0<>0<><>::uid://y1ombpn5v45t::::res://Scripts/projectile_attribute.gd<>uid://nwt2m0wg3l8d::::res://Resources/ProjectileAttributes/fire.tres<>uid://b0rbywig73kjc::::res://Scripts/projectile_resource.gd<>uid://bhy5xbdp58mmw::::res://Sprites/base_arrow.png
-::res://Resources/Textures/::1797544099
-spotlight.tres::GradientTexture2D::1772494547415040590::1797544099::0::1::::<><><>0<>0<><>::
-::res://Scenes/::1797547366
+::res://Resources/Textures/::1797547566
+spotlight.tres::GradientTexture2D::1772494547415040590::1797547566::0::1::::<><><>0<>0<><>::
+::res://Scenes/::1797547985
 ACT I.tscn::PackedScene::1371751759028392036::1795559155::0::1::::<><><>0<>0<><>::res://Scripts/spawner.gd<>uid://ctj6m20b8td54::::res://Sprites/Stages/Act I/act I VERY ROUGH draft.png<>uid://ols1ltlpxca0::::res://Sprites/Stages/Act I/Foreground.png<>uid://dftrpkfy22rxb::::res://Scenes/player.tscn
 act_1.tscn::PackedScene::673165562420463175::1797543578::0::1::::<><><>0<>0<><>::uid://dviswq4twjkj5::::res://Scripts/star_spawner.gd<>uid://ctj6m20b8td54::::res://Sprites/Stages/Act I/act I VERY ROUGH draft.png<>uid://ols1ltlpxca0::::res://Sprites/Stages/Act I/Foreground.png<>uid://dftrpkfy22rxb::::res://Scenes/player.tscn<>uid://xtu40kendnu::::res://Scenes/Enemies/bandit.tscn<>uid://bpd4ds3uxq1sp::::res://Scripts/arena.gd
 act_2.tscn::PackedScene::5181497744626785752::1797543578::0::1::::<><><>0<>0<><>::uid://h51trqo83sc8::::res://Sprites/epil middleground.png<>uid://8w2i3w1sbh5c::::res://Sprites/epil foreground.png<>uid://c2o0pd0c6o6mp::::res://Sprites/epil background.png<>uid://bpd4ds3uxq1sp::::res://Scripts/arena.gd<>uid://clxchbklnsi85::::res://Scenes/Enemies/necromancer.tscn
 audio_management.tscn::PackedScene::644065129639198790::1795559156::0::1::::<><><>0<>0<><>::
 cheeseyburger.tscn::PackedScene::5594962516373300897::1797543578::0::1::::<><><>0<>0<><>::uid://c34bl10u7yeqk::::res://Sprites/ui.png
-credits.gd::GDScript::7144716697727273447::1797547366::0::1::::<>Control<><>0<>0<><>::
-Credits.tscn::PackedScene::2829398302125509764::1797547366::0::1::::<><><>0<>0<><>::uid://c817o724q8umx::::res://Scenes/credits.gd<>uid://2ldir35p0g2f::::res://Sprites/ButtonConcept.png
+credits.tscn::PackedScene::2829398302125509764::1797547955::0::1::::<><><>0<>0<><>::uid://bh87slfjsqnnn::::res://Sprites/CreditsBG.png
 Epilogue.tscn::PackedScene::7927729085960008815::1797547366::0::1::::<><><>0<>0<><>::uid://buorh5w8qu5uu::::res://Sprites/Stages/Epilogue/ep.png<>uid://dftrpkfy22rxb::::res://Scenes/player.tscn
 epilogue_intro.tscn::PackedScene::348579720555505478::1797543578::0::1::::<><><>0<>0<><>::uid://bqvb7mh15mbt4::::res://Sprites/Stages/Act I/black.png<>uid://tatxa4tnh1s8::::res://Scripts/epilogue_intro_camera_pan.gd<>uid://bjkejuf4ceykv::::res://Scripts/texture_animation_handler.gd<>uid://c3cc3fw54fgmi::::res://Scripts/epilogue_intro_animation.gd<>uid://dl7y6pojeicom::::res://Sprites/Player.png
 fade_in.tscn::PackedScene::7585354835553733735::1797371533::0::1::::<><><>0<>0<><>::uid://cnut1cpjoy6m8::::res://Scripts/fade_in.gd<>uid://dfj4vrlgbthu0::::res://Scripts/fade_in_object.gd<>uid://bw332wcpnntrs::::res://Sprites/fade_in_omni.tres<>uid://c36ed45isawfh::::res://Sprites/vi.png
 fire_particles.tscn::PackedScene::6268308684915756239::1797543578::0::1::::<><><>0<>0<><>::uid://h3vkorgpn7kw::::res://Resources/Particles/fire.tres
 health_bar.tscn::PackedScene::5246192716710041366::1797543578::0::1::::<><><>0<>0<><>::uid://c34bl10u7yeqk::::res://Sprites/ui.png<>uid://card2pfq0ec3l::::res://Scripts/texture_progress_bar.gd
-main_menu.tscn::PackedScene::5224350669350389373::1797547366::0::1::::<><><>0<>0<><>::uid://brmivyl24n8jk::::res://Scripts/main_menu.gd<>uid://bsrg2utsfr38u::::res://Sprites/TitleScreenConceptFull.png<>uid://2ldir35p0g2f::::res://Sprites/ButtonConcept.png
+main_menu.tscn::PackedScene::5224350669350389373::1797547631::0::1::::<><><>0<>0<><>::uid://brmivyl24n8jk::::res://Scripts/main_menu.gd<>uid://bsrg2utsfr38u::::res://Sprites/TitleScreenConceptFull.png<>uid://2ldir35p0g2f::::res://Sprites/ButtonConcept.png
 pause_screen.tscn::PackedScene::5992645832601939788::1795559156::0::1::::<><><>0<>0<><>::uid://diae7ykr3dla2::::res://Scripts/pause_screen.gd
 player.tscn::PackedScene::7550488956467340571::1797547366::0::1::::<><><>0<>0<><>::uid://cr8i703aeg5l3::::res://Scripts/player.gd<>uid://o74w3dkc73se::::res://index.icon.png<>uid://db4cl6r8sgm4u::::res://Scripts/melee_attack.gd<>uid://dl7y6pojeicom::::res://Sprites/Player.png<>uid://dxcor5klm0ywh::::res://Scripts/player_damage_source.gd<>uid://btkhn8tspxnln::::res://Scenes/ui.tscn
 prologue.tscn::PackedScene::7206262269241705477::1797543578::0::1::::<><><>0<>0<><>::uid://btwjlv3j7uk34::::res://Sprites/foreground.png<>uid://debl8fdwl8ufn::::res://Sprites/middleground.png<>uid://cxl75gv6iftg3::::res://Sprites/background2.png<>uid://dftrpkfy22rxb::::res://Scenes/player.tscn<>uid://emsodnsdvq5u::::res://Scripts/camera.gd<>uid://6welmi74eycg::::res://Scripts/camera_lock.gd<>uid://tq2v2la5kcvk::::res://Scenes/Enemies/shanker.tscn<>uid://bpd4ds3uxq1sp::::res://Scripts/arena.gd<>uid://bn2tcqiwbpgrj::::res://Scenes/Enemies/feral.tscn<>uid://xtu40kendnu::::res://Scenes/Enemies/bandit.tscn
 ripple.tscn::PackedScene::7231019353384559572::1797543578::0::1::::<><><>0<>0<><>::uid://c11m7nr2ltqog::::res://Scripts/ripple.gd
-settings.gd::GDScript::1113870789065053001::1797547366::0::1::::<>Control<><>0<>0<><>::
-Settings.tscn::PackedScene::2744202471785269781::1797547366::0::1::::<><><>0<>0<><>::uid://2ldir35p0g2f::::res://Sprites/ButtonConcept.png<>uid://p4tj3jbmptc8::::res://Scenes/settings.gd
+settings.tscn::PackedScene::2744202471785269781::1797547972::0::1::::<><><>0<>0<><>::uid://2ldir35p0g2f::::res://Sprites/ButtonConcept.png<>uid://p4tj3jbmptc8::::res://Scripts/settings.gd
 star.tscn::PackedScene::3926675713291751874::1797543578::0::1::::<><><>0<>0<><>::uid://dns1fkwwfjn4l::::res://Scripts/star.gd
 test.tscn::PackedScene::8265742629237523473::1797543578::0::1::::<><><>0<>0<><>::uid://dftrpkfy22rxb::::res://Scenes/player.tscn<>uid://emsodnsdvq5u::::res://Scripts/camera.gd<>uid://c36ed45isawfh::::res://Sprites/vi.png<>uid://c8hiptl74kks5::::res://Scripts/explosive.gd<>uid://bpd4ds3uxq1sp::::res://Scripts/arena.gd<>uid://6welmi74eycg::::res://Scripts/camera_lock.gd
 ui.tscn::PackedScene::3741102488087083743::1797547366::0::1::::<><><>0<>0<><>::uid://donyn7a1isl8x::::res://Scripts/ui.gd<>uid://crm5absetnc2w::::res://Scenes/pause_screen.tscn<>uid://cg0ka64pi2rn7::::res://Scenes/health_bar.tscn
@@ -59,13 +57,14 @@ skeleton.tscn::PackedScene::2471745543751927157::1797543578::0::1::::<><><>0<>0<
 c_test.tscn::PackedScene::3856774768102628334::1797547366::0::1::::<><><>0<>0<><>::uid://dftrpkfy22rxb::::res://Scenes/player.tscn<>uid://emsodnsdvq5u::::res://Scripts/camera.gd<>uid://c36ed45isawfh::::res://Sprites/vi.png<>uid://ih8y1bhxn1el::::res://Scenes/Enemies/bossman.tscn<>uid://clxchbklnsi85::::res://Scenes/Enemies/necromancer.tscn<>uid://6welmi74eycg::::res://Scripts/camera_lock.gd<>uid://bgiwymk7em3mi::::res://Scenes/Enemies/mage.tscn
 goofy_test.tscn::PackedScene::7856688482920700980::1797543578::0::1::::<><><>0<>0<><>::uid://dftrpkfy22rxb::::res://Scenes/player.tscn<>uid://emsodnsdvq5u::::res://Scripts/camera.gd<>uid://c36ed45isawfh::::res://Sprites/vi.png<>uid://c8hiptl74kks5::::res://Scripts/explosive.gd<>uid://bpd4ds3uxq1sp::::res://Scripts/arena.gd<>uid://xtu40kendnu::::res://Scenes/Enemies/bandit.tscn<>uid://6welmi74eycg::::res://Scripts/camera_lock.gd<>uid://0iuyxr166kfu::::res://Resources/Textures/spotlight.tres<>uid://cua7gqag1jeon::::res://Scripts/spotlight.gd<>uid://jf8wnlcjc1ne::::res://Scenes/audio_management.tscn
 int_test.tscn::PackedScene::8753376808552595615::1795559179::0::1::::<><><>0<>0<><>::uid://dftrpkfy22rxb::::res://Scenes/player.tscn<>uid://emsodnsdvq5u::::res://Scripts/camera.gd<>uid://c36ed45isawfh::::res://Sprites/vi.png<>uid://c8hiptl74kks5::::res://Scripts/explosive.gd<>uid://bpd4ds3uxq1sp::::res://Scripts/arena.gd<>uid://xtu40kendnu::::res://Scenes/Enemies/bandit.tscn<>uid://6welmi74eycg::::res://Scripts/camera_lock.gd<>uid://0iuyxr166kfu::::res://Resources/Textures/spotlight.tres<>uid://cua7gqag1jeon::::res://Scripts/spotlight.gd
-::res://Scripts/::1797547366
+::res://Scripts/::1797547972
 arena.gd::GDScript::3447213611312638283::1797543578::0::1::::Arena<>Area2D<><>0<>0<><>::
 attack.gd::GDScript::3096995136170291760::1795559156::0::1::::Attack<>Node2D<><>0<>0<><>::
 attack_damage_source.gd::GDScript::8478794383179389741::1795559179::0::1::::AttackDamageSource<>DamageSource<><>0<>0<><>::
 camera.gd::GDScript::306645993060511144::1795559179::0::1::::Camera<>Camera2D<><>0<>0<><>::
 camera_lock.gd::GDScript::2221533619203848090::1797543578::0::1::::CameraLock<>Node2D<><>0<>0<><>::
 combat_character.gd::GDScript::5178434912220291190::1797547366::0::1::::CombatCharacter<>CharacterBody2D<><>0<>0<><>::
+credits.gd::GDScript::7144716697727273447::1797547366::0::1::::<>Control<><>0<>0<><>::
 damage_source.gd::GDScript::8696487722440264857::1795559156::0::1::::DamageSource<>Resource<><>0<>0<><>::
 debug_mode.gd::GDScript::4706700105060764114::1797543578::0::1::::DebugModeController<>Node<><>0<>0<><>::
 debug_save.gd::GDScript::861645621237638547::1797543578::0::1::::DebugSave<>Resource<><>0<>0<><>::
@@ -80,7 +79,7 @@ fade_in.gd::GDScript::5727784071913282357::1797543578::0::1::::<>Control<><>0<>0
 fade_in_object.gd::GDScript::7530584873682738821::1795559156::0::1::::FadeInObject<>Resource<><>0<>0<><>::
 globals.gd::GDScript::5857594667660114942::1797547366::0::1::::GlobalsClass<>Node<><>0<>0<><>::
 hazard.gd::GDScript::9171801045352628088::1795559156::0::1::::Hazard<>Area2D<><>0<>0<><>::
-main_menu.gd::GDScript::3604928075021815064::1797547366::0::1::::<>Control<><>0<>0<><>::
+main_menu.gd::GDScript::3604928075021815064::1797547586::0::1::::<>Control<><>0<>0<><>::
 melee_attack.gd::GDScript::7289460583312759118::1797543578::0::1::::MeleeAttack<>Attack<><>0<>0<><>::
 pause_screen.gd::GDScript::7721074090377982655::1797547366::0::1::::<>Control<><>0<>0<><>::
 player.gd::GDScript::6034720412807707130::1797543578::0::1::::Player<>CombatCharacter<><>0<>0<><>::
@@ -93,6 +92,7 @@ projectile_handler.gd::GDScript::4863443867300855009::1795559156::0::1::::Projec
 projectile_resource.gd::GDScript::4176340940698036988::1797543578::0::1::::ProjectileResource<>Resource<><>0<>0<><>::
 ranged_attack.gd::GDScript::348950903340480214::1797547366::0::1::::RangedAttack<>Attack<><>0<>0<><>::
 ripple.gd::GDScript::6652211583206201354::1797543578::0::1::::<>TextureRect<><>0<>0<><>::
+settings.gd::GDScript::1113870789065053001::1797547366::0::1::::<>Control<><>0<>0<><>::
 sound_manager.gd::GDScript::8298462880857082900::1797547366::0::1::::SoundManagerScript<>Node<><>0<>0<><>::
 spotlight.gd::GDScript::6178572739360124449::1797543578::0::1::::SpotLight<>PointLight2D<><>0<>0<><>::
 star.gd::GDScript::8110463948954082033::1795559156::0::1::::<>Sprite2D<><>0<>0<><>::
@@ -126,16 +126,17 @@ Closing Curtains - MP3.mp3::AudioStreamMP3::8926146270008442789::1797547366::179
 Epilogue (End) - MP3.mp3::AudioStreamMP3::7723761529536244352::1797547367::1797547367::1::::<><><>0<>0<>d2bd8b07e7cb542c5c096ac77b0a6a91<>res://.godot/imported/Epilogue (End) - MP3.mp3-7222fad330890df920b695eb8204253c.mp3str::
 Prologue BG Music (Potential) - MP3.mp3::AudioStreamMP3::254679755919643516::1797547367::1797547367::1::::<><><>0<>0<>4a42a9f85846f0c26dfdc461a1c363d7<>res://.godot/imported/Prologue BG Music (Potential) - MP3.mp3-865e29db20226ae90408a12b61a64381.mp3str::
 Title_Beginning BG Music.mp3::AudioStreamMP3::973441598581668974::1797547367::1797547367::1::::<><><>0<>0<>88981c014b9cf19d15bde0b17b2150e1<>res://.godot/imported/Title_Beginning BG Music.mp3-29b1e8cd64e999add3f262009dd88a37.mp3str::
-::res://Sprites/::1797547367
+::res://Sprites/::1797547899
 arrow.png::CompressedTexture2D::2346267920037937722::1797543578::1797543578::1::::<><><>0<>0<>ad18cfc8e867500a6f5c48fad13f34c8<>res://.godot/imported/arrow.png-5405b2f4a5090f6ebaea005362d7d52b.ctex::
 background2.png::CompressedTexture2D::6411889792941679356::1796768018::1797543578::1::::<><><>0<>0<>95d93960da1ee3b6726ff2610d7f3d7a<>res://.godot/imported/background2.png-694e02ca0359385f7cb708243faac9e5.ctex::
 base_arrow.png::CompressedTexture2D::2929150296180265062::1797543578::1797543578::1::::<><><>0<>0<>d813380145f1528696f8e2f1025622e4<>res://.godot/imported/base_arrow.png-1037e08674c97ec0da1f4febca4e5259.ctex::
 ButtonConcept.png::CompressedTexture2D::1918004308386644779::1795559156::1795559156::1::::<><><>0<>0<>b257a15e86be9b522d97fae100940fc5<>res://.godot/imported/ButtonConcept.png-e54dec3b1e68ba86af6846fb671897e5.ctex::
 cawdors_castle.png::CompressedTexture2D::6638739869753167620::1795559156::1795559156::1::::<><><>0<>0<>161c32de49a1c14aa0f0072a7398aec9<>res://.godot/imported/cawdors_castle.png-c7046a2f5cf26caea4c43b1cfdfd04df.ctex::
+CreditsBG.png::CompressedTexture2D::2947842729016606203::1797547872::1797547899::1::::<><><>0<>0<>c564d8752aff6b265a163cac505304f7<>res://.godot/imported/CreditsBG.png-69c3ee4762d6259e7448b70c1a50d153.ctex::
 epil background.png::CompressedTexture2D::6698386342220692995::1797543578::1797543578::1::::<><><>0<>0<>ffeaf91a05f2af2ce17694de9de66d0a<>res://.godot/imported/epil background.png-396208c14d09d5d6e1cf57dc32a90f38.ctex::
 epil foreground.png::CompressedTexture2D::2363303301645242114::1797543578::1797543578::1::::<><><>0<>0<>8738255b8e1e3130407f15d924ce275b<>res://.godot/imported/epil foreground.png-06eaed009c09c2d57fe599b5f70d67ee.ctex::
 epil middleground.png::CompressedTexture2D::554866728279280605::1797543578::1797543578::1::::<><><>0<>0<>ff749756430366504337989ca0a3b7cc<>res://.godot/imported/epil middleground.png-53c5e76d489e94b83754c6edf90f961b.ctex::
-fade_in_omni.tres::SpriteFrames::3990127272379129656::1797544099::0::1::::<><><>0<>0<><>::uid://bo6oedkx7fxlb::::res://Sprites/omni_anim.png
+fade_in_omni.tres::SpriteFrames::3990127272379129656::1797547566::0::1::::<><><>0<>0<><>::uid://bo6oedkx7fxlb::::res://Sprites/omni_anim.png
 foreground.png::CompressedTexture2D::3765992266770240317::1796768018::1797543578::1::::<><><>0<>0<>5e5f205ce80d558181ac81c35eda7aeb<>res://.godot/imported/foreground.png-bc19c061dfa7458a2e746084ad7ddb91.ctex::
 Goblin-sheet.png::CompressedTexture2D::840704660412771914::1797543578::1797543578::1::::<><><>0<>0<>f0caaf31796730153d71b527f3df9037<>res://.godot/imported/Goblin-sheet.png-5c43d22f0f615681623d42665024d4d6.ctex::
 icon.svg::CompressedTexture2D::1833053400865457390::1795559156::1795559229::1::::<><><>0<>0<>a82cc33c1ded5a6dfdf48370e8d5e423<>res://.godot/imported/icon.svg-b67cfb692a937e61d2bda8561d9e8db7.ctex::
