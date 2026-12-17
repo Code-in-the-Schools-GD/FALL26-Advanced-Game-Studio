@@ -44,7 +44,7 @@ func _physics_process(delta: float) -> void:
 			current_state = State.WALKING
 			$RangedAttack.active = false
 			velocity.x = -dir.x * 130
-		elif can_fire:
+		elif can_fire and !$RangedAttack.active:
 			current_state = State.CASTING
 			fire_cooldown()
 			#await get_tree().create_timer(0.2).timeout
