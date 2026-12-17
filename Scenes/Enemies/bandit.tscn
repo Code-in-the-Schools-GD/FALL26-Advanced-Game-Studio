@@ -1,12 +1,13 @@
 [gd_scene format=3 uid="uid://xtu40kendnu"]
 
-[ext_resource type="Script" uid="uid://bllgsp0f4y4xc" path="res://Scripts/bandit.gd" id="1_avrwa"]
+[ext_resource type="Script" uid="uid://bllgsp0f4y4xc" path="res://Scripts/Enemies/bandit.gd" id="1_avrwa"]
 [ext_resource type="Script" uid="uid://db4cl6r8sgm4u" path="res://Scripts/melee_attack.gd" id="2_540n8"]
 [ext_resource type="Texture2D" uid="uid://1d7eexj3bkmg" path="res://Sprites/icon.svg" id="3_540n8"]
 [ext_resource type="Script" uid="uid://ds2grfpwk4heb" path="res://Scripts/attack_damage_source.gd" id="3_dh25g"]
 [ext_resource type="Texture2D" uid="uid://0iuyxr166kfu" path="res://Resources/Textures/spotlight.tres" id="4_42lhu"]
 [ext_resource type="Script" uid="uid://cua7gqag1jeon" path="res://Scripts/spotlight.gd" id="5_1j6wn"]
 [ext_resource type="Script" uid="uid://e8bf18h3y0co" path="res://Scripts/ranged_attack.gd" id="7_lsrrk"]
+[ext_resource type="Resource" uid="uid://cqy71twtd74cj" path="res://Resources/Projectiles/thing.tres" id="8_7456d"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_1dvcg"]
 
@@ -20,6 +21,8 @@ radius = 20.0
 [node name="Bandit" type="CharacterBody2D" unique_id=50186996 node_paths=PackedStringArray("spotlight")]
 collision_layer = 4
 script = ExtResource("1_avrwa")
+agro_dist = 600.0
+max_agro_dist = 825.0
 spotlight = NodePath("SpotLight")
 metadata/_custom_type_script = "uid://rl0ojjsdvidr"
 
@@ -55,5 +58,6 @@ region_rect = Rect2(40, 40, 50, 50)
 
 [node name="RangedAttack" type="Node2D" parent="." unique_id=883157653 node_paths=PackedStringArray("attribution")]
 script = ExtResource("7_lsrrk")
+projectile = ExtResource("8_7456d")
 attribution = NodePath("..")
 metadata/_custom_type_script = "uid://e8bf18h3y0co"

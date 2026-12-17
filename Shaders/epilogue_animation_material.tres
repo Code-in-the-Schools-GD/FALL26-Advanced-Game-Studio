@@ -1,0 +1,10 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://dp7uwgsoyhho4"]
+
+[ext_resource type="Shader" uid="uid://c4uwle47ermod" path="res://Shaders/linedraw.gdshader" id="1_iojvj"]
+[ext_resource type="Texture2D" uid="uid://bqvb7mh15mbt4" path="res://Sprites/Stages/Act I/black.png" id="2_cqbjx"]
+
+[resource]
+shader = ExtResource("1_iojvj")
+shader_parameter/input_texture = ExtResource("2_cqbjx")
+shader_parameter/amount = 1.0
+shader_parameter/phase = 1.5699999999999998

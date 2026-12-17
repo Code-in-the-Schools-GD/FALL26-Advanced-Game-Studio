@@ -2,8 +2,8 @@ extends Control
 
 
 func start() -> void:
-	SoundManager.play_music(50, "REVERB")
-	get_tree().change_scene_to_file("res://Scenes/act_1.tscn")
+	SoundManager.play_music("Act I BG Music - MP3", 50, "REVERB")
+	get_tree().change_scene_to_file("res://Scenes/prologue.tscn")
 
 
 func credits() -> void:
@@ -12,3 +12,4 @@ func credits() -> void:
 
 func settings() -> void:
 	pass
+

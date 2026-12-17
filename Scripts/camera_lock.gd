@@ -3,8 +3,7 @@ extends Node2D
 class_name CameraLock
 
 ## Range for the camera lock to be triggered
-var dist: float = 250.0
-
+@export var dist: float = 250.0
 # You can just center the point but this is here just in case
 ## X offset of the camera when the lock is triggered
 @export var x_offset: float = 0.0

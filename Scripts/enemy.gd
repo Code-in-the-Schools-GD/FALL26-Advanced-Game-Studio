@@ -12,11 +12,13 @@ signal dead
 var current_agro: CombatCharacter
 var inanimate_agro: Node2D
 var arena: Arena
+var can_move: bool = true
 
 
 func _ready() -> void:
 	set_collision_layer_value(1, false)
 	set_collision_layer_value(3, true)
+	disabled = false if visible else true
 	super()
 
 

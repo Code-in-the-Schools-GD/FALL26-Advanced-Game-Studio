@@ -4,9 +4,13 @@
 [ext_resource type="Texture2D" uid="uid://ctj6m20b8td54" path="res://Sprites/Stages/Act I/act I VERY ROUGH draft.png" id="2_epypp"]
 [ext_resource type="Texture2D" uid="uid://ols1ltlpxca0" path="res://Sprites/Stages/Act I/Foreground.png" id="3_0hol4"]
 [ext_resource type="PackedScene" uid="uid://dftrpkfy22rxb" path="res://Scenes/player.tscn" id="4_3wpqw"]
-[ext_resource type="PackedScene" uid="uid://xtu40kendnu" path="res://Scenes/bandit.tscn" id="5_l8fhs"]
+[ext_resource type="PackedScene" uid="uid://xtu40kendnu" path="res://Scenes/Enemies/bandit.tscn" id="8_3liya"]
+[ext_resource type="Script" uid="uid://bpd4ds3uxq1sp" path="res://Scripts/arena.gd" id="8_s0fvi"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_uq3xw"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_s0fvi"]
+size = Vector2(1840, 408)
 
 [node name="Node2D" type="Node2D" unique_id=260043835]
 
@@ -48,11 +52,56 @@ shape = SubResource("RectangleShape2D_uq3xw")
 
 [node name="Player" parent="." unique_id=1348164110 instance=ExtResource("4_3wpqw")]
 
-[node name="Bandit" parent="." unique_id=50186996 instance=ExtResource("5_l8fhs")]
-position = Vector2(428, 247)
+[node name="Arena" type="Area2D" parent="." unique_id=752593687]
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("8_s0fvi")
+metadata/_custom_type_script = "uid://bpd4ds3uxq1sp"
 
-[node name="Bandit2" parent="." unique_id=1343234806 instance=ExtResource("5_l8fhs")]
-position = Vector2(-321, 182)
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Arena" unique_id=225350648]
+position = Vector2(3, 246)
+shape = SubResource("RectangleShape2D_s0fvi")
 
-[node name="Bandit3" parent="." unique_id=647077052 instance=ExtResource("5_l8fhs")]
-position = Vector2(806, 233)
+[node name="Waves" type="Node2D" parent="Arena" unique_id=530114051]
+
+[node name="Wave1" type="Node2D" parent="Arena/Waves" unique_id=470153234]
+
+[node name="Bandit" parent="Arena/Waves/Wave1" unique_id=50186996 instance=ExtResource("8_3liya")]
+position = Vector2(361, 182)
+
+[node name="Wave2" type="Node2D" parent="Arena/Waves" unique_id=1513406514]
+
+[node name="Bandit" parent="Arena/Waves/Wave2" unique_id=388008336 instance=ExtResource("8_3liya")]
+position = Vector2(-368, 210)
+
+[node name="Bandit2" parent="Arena/Waves/Wave2" unique_id=516734779 instance=ExtResource("8_3liya")]
+position = Vector2(247, 248)
+
+[node name="Wave3" type="Node2D" parent="Arena/Waves" unique_id=1592295774]
+
+[node name="Bandit2" parent="Arena/Waves/Wave3" unique_id=98305491 instance=ExtResource("8_3liya")]
+position = Vector2(-845, 234)
+
+[node name="Bandit3" parent="Arena/Waves/Wave3" unique_id=1202285240 instance=ExtResource("8_3liya")]
+position = Vector2(-663, 234)
+
+[node name="Bandit4" parent="Arena/Waves/Wave3" unique_id=1615346367 instance=ExtResource("8_3liya")]
+position = Vector2(-427, 234)
+
+[node name="Bandit5" parent="Arena/Waves/Wave3" unique_id=796456524 instance=ExtResource("8_3liya")]
+position = Vector2(-224, 234)
+
+[node name="Bandit6" parent="Arena/Waves/Wave3" unique_id=1616414868 instance=ExtResource("8_3liya")]
+position = Vector2(61, 234)
+
+[node name="Bandit7" parent="Arena/Waves/Wave3" unique_id=299836419 instance=ExtResource("8_3liya")]
+position = Vector2(377, 246)
+
+[node name="Bandit8" parent="Arena/Waves/Wave3" unique_id=1028916483 instance=ExtResource("8_3liya")]
+position = Vector2(584, 246)
+
+[node name="Bandit9" parent="Arena/Waves/Wave3" unique_id=1779679983 instance=ExtResource("8_3liya")]
+position = Vector2(770, 246)
+
+[node name="Bandit10" parent="Arena/Waves/Wave3" unique_id=421842362 instance=ExtResource("8_3liya")]
+position = Vector2(770, 246)

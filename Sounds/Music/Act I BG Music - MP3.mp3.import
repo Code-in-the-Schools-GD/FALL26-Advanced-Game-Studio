@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://bv3kg6vf4qu6v"
+path="res://.godot/imported/Act I BG Music - MP3.mp3-0625a482aa6b46b30a40f95f4d8be606.mp3str"
+
+[deps]
+
+source_file="res://Sounds/Music/Act I BG Music - MP3.mp3"
+dest_files=["res://.godot/imported/Act I BG Music - MP3.mp3-0625a482aa6b46b30a40f95f4d8be606.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4
