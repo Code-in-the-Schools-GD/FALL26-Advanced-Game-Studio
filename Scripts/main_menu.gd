@@ -1,8 +1,12 @@
 extends Control
 
 
+func _ready() -> void:
+	SoundManager.play_music("Title_Beginning BG Music", 50, "REVERB")
+
+
 func start() -> void:
-	SoundManager.play_music("Act I BG Music - MP3", 50, "REVERB")
+	SoundManager.play_music(GlobalsClass.SCENE_MUSICS["prologue"], 50)
 	get_tree().change_scene_to_file("res://Scenes/prologue.tscn")
 
 
