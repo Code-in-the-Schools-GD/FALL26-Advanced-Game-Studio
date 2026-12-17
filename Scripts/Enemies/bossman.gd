@@ -147,12 +147,15 @@ func swap():
 	match rand:
 		1:
 			current_state = State.MELEE_ATTACK
+			$RangedAttack.can_shoot = true
 		2:
 			current_state = State.RANGED_ATTACK
 		3 when can_summon:
 			current_state = State.SUMMONING
+			$RangedAttack.can_shoot = true
 		4:
 			current_state = State.IDLE
+			$RangedAttack.can_shoot = true
 		_:
 			swap()
 			return
