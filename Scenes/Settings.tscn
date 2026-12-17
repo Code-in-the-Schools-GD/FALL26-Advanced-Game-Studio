@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://bfdku4r5yctjh"]
+
+[ext_resource type="Texture2D" uid="uid://2ldir35p0g2f" path="res://Sprites/ButtonConcept.png" id="1_4hxq3"]
+[ext_resource type="Script" uid="uid://p4tj3jbmptc8" path="res://Scenes/settings.gd" id="1_flfri"]
+
+[node name="Settings" type="Control" unique_id=47593502]
+layout_mode = 3
+anchors_preset = 0
+script = ExtResource("1_flfri")
+
+[node name="BackButton" type="Button" parent="." unique_id=1569184744]
+custom_minimum_size = Vector2(150, 0)
+layout_mode = 0
+theme_override_colors/font_color = Color(0.17547771, 0.9999997, 0.94513685, 1)
+theme_override_colors/icon_normal_color = Color(1, 1, 1, 0.63529414)
+theme_override_font_sizes/font_size = 48
+text = "Back"
+icon = ExtResource("1_4hxq3")
+icon_alignment = 1
+
+[connection signal="button_down" from="BackButton" to="BackButton" method="_on_button_down"]
+[connection signal="pressed" from="BackButton" to="." method="settings"]

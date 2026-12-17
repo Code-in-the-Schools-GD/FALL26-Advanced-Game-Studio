@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://cvkoemh6kf504"]
+
+[ext_resource type="Material" uid="uid://h3vkorgpn7kw" path="res://Resources/Particles/fire.tres" id="1_dobhm"]
+
+[node name="FireParticles" type="GPUParticles2D" unique_id=1978897181]
+amount = 240
+amount_ratio = 0.05
+process_material = ExtResource("1_dobhm")

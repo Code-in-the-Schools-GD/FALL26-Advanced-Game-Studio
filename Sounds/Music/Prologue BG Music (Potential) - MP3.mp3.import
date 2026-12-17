@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://dvmskmekn5ho"
+path="res://.godot/imported/Prologue BG Music (Potential) - MP3.mp3-865e29db20226ae90408a12b61a64381.mp3str"
+
+[deps]
+
+source_file="res://Sounds/Music/Prologue BG Music (Potential) - MP3.mp3"
+dest_files=["res://.godot/imported/Prologue BG Music (Potential) - MP3.mp3-865e29db20226ae90408a12b61a64381.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

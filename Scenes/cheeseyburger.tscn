@@ -3,7 +3,6 @@
 [ext_resource type="Texture2D" uid="uid://c34bl10u7yeqk" path="res://Sprites/ui.png" id="1_2t54b"]
 
 [sub_resource type="CompressedTexture2D" id="CompressedTexture2D_rv0m1"]
-load_path = "res://.godot/imported/1ui.png-7c5e2f2612f215725f3ffd46d3c786a4.ctex"
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_mxmcg"]
 atlas = SubResource("CompressedTexture2D_rv0m1")

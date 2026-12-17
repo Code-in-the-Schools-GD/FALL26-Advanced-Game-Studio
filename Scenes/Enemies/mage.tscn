@@ -1,0 +1,131 @@
+[gd_scene format=3 uid="uid://bgiwymk7em3mi"]
+
+[ext_resource type="Script" uid="uid://bt3bce0ydpytu" path="res://Scripts/Enemies/mage.gd" id="1_x1pj8"]
+[ext_resource type="Texture2D" uid="uid://0iuyxr166kfu" path="res://Resources/Textures/spotlight.tres" id="2_q0ue2"]
+[ext_resource type="Script" uid="uid://cua7gqag1jeon" path="res://Scripts/spotlight.gd" id="3_7h8o3"]
+[ext_resource type="Texture2D" uid="uid://cofbat3o0wldk" path="res://Sprites/Mindflayer.png" id="4_7h8o3"]
+[ext_resource type="Script" uid="uid://e8bf18h3y0co" path="res://Scripts/ranged_attack.gd" id="5_1vcvb"]
+[ext_resource type="Script" uid="uid://y1ombpn5v45t" path="res://Scripts/projectile_attribute.gd" id="6_7h8o3"]
+[ext_resource type="Script" uid="uid://b0rbywig73kjc" path="res://Scripts/projectile_resource.gd" id="7_cg0id"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_qd5lg"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_cg0id"]
+atlas = ExtResource("4_7h8o3")
+region = Rect2(340, 0, 148, 150)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1vcvb"]
+atlas = ExtResource("4_7h8o3")
+region = Rect2(171, 0, 148, 150)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hkxb3"]
+atlas = ExtResource("4_7h8o3")
+region = Rect2(2, 0, 148, 150)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8meqk"]
+atlas = ExtResource("4_7h8o3")
+region = Rect2(2, 340, 148, 150)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7h8o3"]
+atlas = ExtResource("4_7h8o3")
+region = Rect2(2, 170, 148, 150)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_e1e4v"]
+atlas = ExtResource("4_7h8o3")
+region = Rect2(171, 170, 148, 150)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ntt1s"]
+atlas = ExtResource("4_7h8o3")
+region = Rect2(340, 170, 148, 150)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_yv2td"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_cg0id")
+}],
+"loop": 1,
+"name": &"Cast",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1vcvb")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hkxb3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hkxb3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hkxb3")
+}],
+"loop": 0,
+"name": &"Die",
+"speed": 1.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8meqk")
+}],
+"loop": 1,
+"name": &"Idle",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7h8o3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_e1e4v")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ntt1s")
+}],
+"loop": 1,
+"name": &"Walk",
+"speed": 2.0
+}]
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_7h8o3"]
+load_path = "res://.godot/imported/star_2.png-292f1e217b3331e875385084fb2bb184.ctex"
+
+[sub_resource type="Resource" id="Resource_1vcvb"]
+script = ExtResource("7_cg0id")
+proj_name = "Fireball"
+experiences_gravity = false
+texture = SubResource("CompressedTexture2D_7h8o3")
+damage = 5
+collision_size = Vector2(15, 15)
+area_collision_size = Vector2(15, 15)
+metadata/_custom_type_script = "uid://b0rbywig73kjc"
+
+[node name="Mage" type="CharacterBody2D" unique_id=1975834421 node_paths=PackedStringArray("spotlight")]
+scale = Vector2(3, 3)
+script = ExtResource("1_x1pj8")
+agro_dist = 600.0
+max_agro_dist = 825.0
+spotlight = NodePath("SpotLight")
+
+[node name="SpotLight" type="PointLight2D" parent="." unique_id=1823962364]
+top_level = true
+texture = ExtResource("2_q0ue2")
+script = ExtResource("3_7h8o3")
+metadata/_custom_type_script = "uid://cua7gqag1jeon"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=193417816]
+shape = SubResource("RectangleShape2D_qd5lg")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=887965449]
+scale = Vector2(0.15625, 0.15625)
+sprite_frames = SubResource("SpriteFrames_yv2td")
+animation = &"Idle"
+autoplay = "Idle"
+frame_progress = 0.29484063
+
+[node name="RangedAttack" type="Node2D" parent="." unique_id=61215478 node_paths=PackedStringArray("attribution")]
+script = ExtResource("5_1vcvb")
+projectile = SubResource("Resource_1vcvb")
+attribution = NodePath("..")
+metadata/_custom_type_script = "uid://e8bf18h3y0co"
