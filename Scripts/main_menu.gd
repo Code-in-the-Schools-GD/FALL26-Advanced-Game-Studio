@@ -16,3 +16,7 @@ func credits() -> void:
 
 func settings() -> void:
 	get_tree().change_scene_to_file("res://Scenes/Settings.tscn")
+
+
+func quit() -> void:
+	get_tree().quit()

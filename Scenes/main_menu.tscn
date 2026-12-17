@@ -84,7 +84,18 @@ text = "Settings"
 icon = ExtResource("3_ce3w2")
 icon_alignment = 1
 
+[node name="QuitButton" type="Button" parent="VBoxContainer" unique_id=1874467068]
+custom_minimum_size = Vector2(150, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.17547771, 0.9999997, 0.94513685, 1)
+theme_override_colors/icon_normal_color = Color(1, 1, 1, 0.63529414)
+theme_override_font_sizes/font_size = 40
+text = "Qit"
+icon = ExtResource("3_ce3w2")
+icon_alignment = 1
+
 [connection signal="button_down" from="VBoxContainer/StartButton" to="VBoxContainer/StartButton" method="_on_button_down"]
 [connection signal="pressed" from="VBoxContainer/StartButton" to="." method="start"]
 [connection signal="pressed" from="VBoxContainer/CreditsButton" to="." method="credits"]
 [connection signal="pressed" from="VBoxContainer/SettingsButton" to="." method="settings"]
+[connection signal="pressed" from="VBoxContainer/QuitButton" to="." method="quit"]
