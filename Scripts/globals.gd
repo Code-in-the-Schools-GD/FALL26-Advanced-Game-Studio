@@ -6,7 +6,7 @@ const SCENE_ORDER: Array[String] = [
 	"prologue",
 	"act_1",
 	"act_2",
-	"epilogue"
+	"epilogue_intro"
 ]
 
 

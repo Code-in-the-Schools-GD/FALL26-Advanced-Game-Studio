@@ -4,7 +4,9 @@ class_name SoundManagerScript
 
 
 ## Path to the audio that plays in [member play_music]
-var music_path = "res://Sounds/Beginning BG Music.mp3"
+const MUSIC_PATH = "res://Sounds/Music/%s.mp3"
+
+
 ## Determines if [member play_music] keeps looping
 var do_music = true
 
@@ -30,16 +32,16 @@ func play_sfx(audio_path: String, loop: bool = false, volume_percent: float = 10
 
 ## Plays audio at [member music path] in a loop until [member do_music] is false [br]
 ## Takes in a bus and volume (in percent)
-func play_music(volume_percent: float = 100.0, bus: String = "Music"):
+func play_music(music: String, volume_percent: float = 100.0, bus: String = "Music"):
 	var audio_player: AudioStreamPlayer = AudioStreamPlayer.new()
 	add_child(audio_player)
-	audio_player.stream = load(music_path)
+	audio_player.stream = load(MUSIC_PATH % music)
 	audio_player.add_to_group("Music")
 	audio_player.bus = bus
 	audio_player.volume_linear = volume_percent / 100
 	audio_player.play()
 	while audio_player.playing:
 		await get_tree().process_frame
-	if do_music:
-		play_music(volume_percent, bus)
 	audio_player.queue_free()
+	if do_music:
+		play_music(music, volume_percent, bus)

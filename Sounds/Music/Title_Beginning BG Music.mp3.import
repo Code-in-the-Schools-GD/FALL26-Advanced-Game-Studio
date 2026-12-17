@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://n4so8xn7orcw"
+path="res://.godot/imported/Title_Beginning BG Music.mp3-29b1e8cd64e999add3f262009dd88a37.mp3str"
+
+[deps]
+
+source_file="res://Sounds/Music/Title_Beginning BG Music.mp3"
+dest_files=["res://.godot/imported/Title_Beginning BG Music.mp3-29b1e8cd64e999add3f262009dd88a37.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4
